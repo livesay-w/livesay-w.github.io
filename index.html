@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name · Projects</title>
+  <title>William Livesay · Projects</title>
   <meta name="description" content="Selected physics and computing projects.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,6 +112,7 @@
     }
     .project .meta { color: var(--muted); font-size: 0.9rem; margin: 0.4rem 0 0; }
     .project p.desc { margin: 0 0 0.9rem; max-width: 38rem; }
+    .project .links .soon { color: var(--muted); font-weight: 400; font-style: italic; }
     .project .links { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; font-weight: 500; }
 
     footer { border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: 0.9rem; }
@@ -129,7 +130,7 @@
     <header class="hero">
       <div>
         <!-- Replace with your name and a sentence about yourself -->
-        <h1>Your Name</h1>
+        <h1>William Livesay</h1>
         <p class="intro">Physics student working on particle tracking, statistical mechanics and machine learning. A few things I’ve built are below.</p>
         <ul class="contact">
           <li><a href="https://github.com/livesay-w">GitHub</a></li>
@@ -144,55 +145,50 @@
     </header>
 
     <main>
-      <h2>Selected projects</h2>
+      <h2>Computational physics portfolio</h2>
 
-      <!-- Project 1: edit title, description and links -->
       <article class="project">
         <div>
-          <h3>Ising model with Monte Carlo</h3>
-          <p class="meta">Python, NumPy</p>
+          <h3>Reaching the critical point of φ⁴ theory</h3>
+          <p class="meta">Monte Carlo, normalizing flows, PyTorch</p>
         </div>
         <div>
-          <p class="desc">Simulated the 2D Ising model with the Metropolis algorithm and measured magnetization, energy and heat capacity across the phase transition.</p>
+          <p class="desc">Measured the critical exponent Δσ of 2D lattice φ⁴ theory on lattices up to 512 × 512, getting 0.1244 ± 0.0008 against the exact 1/8. A normalizing flow hit a wall at L = 16. Cluster updates and reweighting got the rest of the way.</p>
           <ul class="links">
-            <li><a href="projects/ising.html">Read the notebook</a></li>
-            <li><a href="https://github.com/livesay-w/ising">Code</a></li>
+            <li><a href="projects/phi4.html">Read the project</a></li>
+            <li><a href="https://github.com/livesay-w/COMP2026/tree/main/agentic/10_phi4_theory_normalizing_flow">Code</a></li>
           </ul>
         </div>
       </article>
 
-      <!-- Project 2 -->
       <article class="project">
         <div>
-          <h3>Galaxy Zoo classifier</h3>
-          <p class="meta">PyTorch, supervised learning</p>
+          <h3>Folding lattice proteins</h3>
+          <p class="meta">Simulated annealing, genetic algorithms</p>
         </div>
         <div>
-          <p class="desc">Trained a convolutional network to sort galaxy images by morphology, using labels from the Galaxy Zoo citizen-science project.</p>
+          <p class="desc">Folded proteins in the HP lattice model with Metropolis, simulated annealing and a genetic algorithm, checked against exact enumeration of every fold.</p>
           <ul class="links">
-            <li><a href="projects/galaxyzoo.html">Read the notebook</a></li>
-            <li><a href="https://github.com/livesay-w/galaxyzoo">Code</a></li>
+            <li class="soon">Write-up coming soon</li>
           </ul>
         </div>
       </article>
 
-      <!-- Project 3 -->
       <article class="project">
         <div>
-          <h3>Project three</h3>
-          <p class="meta">Tools used</p>
+          <h3>Rediscovering the nuclear mass formula</h3>
+          <p class="meta">Symbolic regression, PySR</p>
         </div>
         <div>
-          <p class="desc">One or two sentences on what the project does and what you found or built.</p>
+          <p class="desc">Used symbolic regression on measured nuclear masses (AME2020) to rediscover the semi-empirical mass formula, trading off accuracy against the complexity of the formula.</p>
           <ul class="links">
-            <li><a href="projects/project3.html">Read more</a></li>
-            <li><a href="https://github.com/livesay-w/project3">Code</a></li>
+            <li class="soon">Write-up coming soon</li>
           </ul>
         </div>
       </article>
     </main>
 
-    <footer>© 2026 Your Name</footer>
+    <footer>© 2026 William Livesay</footer>
   </div>
 
   <script>
