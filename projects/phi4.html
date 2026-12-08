@@ -252,30 +252,14 @@
         <p class="kicker"><span class="num"></span></p>
         <h3>m² is the temperature knob</h3>
         <figure class="fig">
-          <img src="phi4/01.png" alt="Top left: the double-well potential of one site, beside its Ising limit, where the wells shrink to two spikes at plus and minus 1. Below it the whole-lattice analogue, minus the log of the probability of each value of the lattice-average field φ̄ for L = 8, which in the cold phase has a barrier of about 9. Right: lattice snapshots of the hot, critical and cold phases, with a colour key for the field value." loading="lazy">
+          <img src="phi4/01.png" alt="Top left: the double-well potential of one site, beside its Ising limit, where the wells shrink to two spikes at plus and minus 1. Below it the whole-lattice analogue, showing how many times rarer each value of the lattice-average field φ̄ is than the most likely one, for L = 8; in the cold phase φ̄ ≈ 0 is about 7,000 times rarer. Right: lattice snapshots of the hot, critical and cold phases, with a colour key for the field value." loading="lazy">
         </figure>
         <div class="cap">
           <p>Each site carries a number φ<sub>x</sub> sitting in a double well, and the gradient term makes neighbours want to agree. m² sets how strongly, so it acts like temperature. Hot (m² = −2): small, uncorrelated patches. Cold (m² = −4.5): one sign wins. Critical (m²<sub>c</sub>): domains of every size. Colour shows φ at each site, from −2 (purple) through 0 (white) to +2 (green): the sign, not a temperature.</p>
           <p>Top left: make the wells infinitely deep and narrow (λ → ∞) and each site can only be +1 or −1: the Ising model. φ⁴ is a “soft” Ising model, with continuous values instead of spins, and the two are in the same universality class, which is why both have Δσ = 1/8.</p>
-          <p>Bottom left: the same picture for the whole lattice. −ln P(<span class="fbar">φ</span>), where P(<span class="fbar">φ</span>) is how often an L = 8 lattice has average field <span class="fbar">φ</span> (φ averaged over every site), is a double well too. In the cold phase its barrier is about 9: the lattice sits at <span class="fbar">φ</span> ≈ 0 about e⁹ ≈ 8,000 times less often than in a well, a far higher wall than one site's hump. To get from +<span class="fbar">φ</span> to −<span class="fbar">φ</span>, Metropolis has to drag the whole lattice over that wall one site at a time, and in the cold phase the wall grows with L.</p>
+          <p>Bottom left: the same picture for the whole lattice. For an L = 8 lattice it shows how many times rarer each average field <span class="fbar">φ</span> (φ averaged over every site) is than the most likely one, on a log scale, and that is a double well too. In the cold phase the lattice sits at <span class="fbar">φ</span> ≈ 0 about 7,000 times less often than in a well, a far higher wall than one site's hump. To get from +<span class="fbar">φ</span> to −<span class="fbar">φ</span>, Metropolis has to drag the whole lattice over that wall one site at a time, and in the cold phase the wall grows with L.</p>
         </div>
       </section>
-
-      <section class="slide" id="s2">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>The goal: one number from how χ grows with L</h3>
-        <figure class="fig">
-          <img src="phi4/02.png" alt="Log-log plot of susceptibility against lattice size, with Metropolis points up to L = 32 and an empty axis out to L = 512." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>At the critical point the susceptibility χ = V⟨<span class="fbar">φ</span>²⟩ grows as L<sup>2−2Δσ</sup>, where Δσ, the scaling dimension of the field, is universal. For the 2D Ising class it is exactly 1/8: a straight line of slope 7/4 on log-log axes. Finite-size corrections fade slowly, so large L is needed, but plain Metropolis stops at L = 32. And m²<sub>c</sub> itself is not known at the start, so it has to be found along the way.</p>
-        </div>
-      </section>
-
-      <!-- ============ PART 2: METHODS ============ -->
-      <header class="act" id="act2"><p>Part 2</p><h2>Methods: getting to large L</h2></header>
-
-      <p class="sub">Metropolis, and why it stalls</p>
 
       <section class="slide" id="s5">
         <p class="kicker"><span class="num"></span></p>
@@ -285,6 +269,22 @@
         </figure>
         <div class="cap">
           <p>Metropolis proposes changing one site's φ by a random amount drawn uniformly from −1.5 to +1.5, and accepts the change with probability min(1, e<sup>−ΔS</sup>); one pass over every site is a sweep. The aim is not the minimum of S, but to visit each configuration in proportion to e<sup>−S</sup>. On a 2 × 2 lattice, where e<sup>−S</sup> is known exactly, the time spent at each value of φ fills in the exact curve.</p>
+        </div>
+      </section>
+
+      <!-- ============ PART 2: METHODS ============ -->
+      <header class="act" id="act2"><p>Part 2</p><h2>Methods: getting to large L</h2></header>
+
+      <p class="sub">Why Metropolis stalls at large L</p>
+
+      <section class="slide" id="s2">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>The goal: one number from how χ grows with L</h3>
+        <figure class="fig">
+          <img src="phi4/02.png" alt="Log-log plot of susceptibility against lattice size, with Metropolis points up to L = 32 and an empty axis out to L = 512." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>At the critical point the susceptibility χ = V⟨<span class="fbar">φ</span>²⟩ grows as L<sup>2−2Δσ</sup>, where Δσ, the scaling dimension of the field, is universal. For the 2D Ising class it is exactly 1/8: a straight line of slope 7/4 on log-log axes. Finite-size corrections fade slowly, so large L is needed, but plain Metropolis stops at L = 32. And m²<sub>c</sub> itself is not known at the start, so it has to be found along the way.</p>
         </div>
       </section>
 
