@@ -196,7 +196,7 @@
       <p class="eyebrow">Computational Physics (PHYS 7321) · Portfolio project 1 of 3</p>
       <h1>Reaching the critical point of φ⁴ theory</h1>
       <div class="prose">
-        <p class="lede">At a critical point, fluctuations exist on every length scale, and local Monte Carlo slows to a crawl just where the physics is. I set out to measure one universal number there, Δσ, and tried three ways around the slowdown: a normalizing flow, cluster updates, and reweighting.</p>
+        <p class="lede">At a critical point, fluctuations exist on every length scale, and local Monte Carlo slows to a crawl just where the physics is. I set out to measure two numbers there: the critical point m²<sub>c</sub> itself, and the universal number Δσ, the scaling dimension of the field. Δσ sets how fast the fluctuations grow with the lattice size L: the susceptibility χ = V⟨<span class="fbar">φ</span>²⟩, where <span class="fbar">φ</span> is φ averaged over the lattice and V = L², grows as χ ∝ L<sup>2−2Δσ</sup> at the critical point. To reach large L, I tried three ways around the slowdown: a normalizing flow, cluster updates, and reweighting.</p>
         <div class="result">
           <span class="num">Δσ = 0.1244 ± 0.0004 ± 0.0007</span>
           <span class="what">(stat) ± (syst), from lattices up to 512 × 512.<br>Exact value for the 2D Ising universality class: 1/8 = 0.125.</span>
@@ -222,7 +222,7 @@
           <h3>Unknown</h3>
           <ul>
             <li><strong>What a typical field looks like.</strong> Scoring a lattice is easy; finding the likely ones is not. An L = 512 lattice has 262,144 sites, so e<sup>−S</sup> lives in a 262,144-dimensional space, and its normalization Z = ∫ e<sup>−S</sup> dφ cannot be computed. Averages like ⟨<span class="fbar">φ</span>²⟩, where <span class="fbar">φ</span> = (1/V) Σ<sub>x</sub> φ<sub>x</sub> is φ averaged over the lattice, need samples, which is what the methods produce.</li>
-            <li><strong>Where the critical point is.</strong> m²<sub>c</sub> is not given. The classical picture, with no fluctuations, puts the transition at m² = 0; fluctuations move it to about −3.82, and it has to be measured (<a class="ref" href="#s3">slide 8</a>).</li>
+            <li><strong>Where the critical point is.</strong> m²<sub>c</sub> is not given. The classical picture, with no fluctuations, puts the transition at m² = 0; fluctuations move it to about −3.82, and it has to be measured (<a class="ref" href="#x3">slide 8</a>).</li>
             <li><strong>Δσ</strong>, as far as the simulation is concerned: nothing in the code is told its value.</li>
           </ul>
         </div>
@@ -330,22 +330,11 @@
         <p class="note">The fit is 0.7σ from 1/8 (statistical and systematic errors combined). m²<sub>c</sub> is not universal, so no exact value exists to compare with; the crossings of the three largest pairs fall between −3.8237 and −3.8233, and the measurement is a result in its own right.</p>
       </div>
 
-      <section class="slide" id="s3">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>Locating m²<sub>c</sub>: the Binder curves cross</h3>
-        <figure class="fig">
-          <img src="phi4/03.png" alt="Left: fluctuation peaks for L = 8 to 32 that shift with L. Right: Binder cumulant against m² for L = 8 to 512, all crossing at one point." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>Left: each lattice size has its fluctuation peak at a different m², and the peak moves as L grows, so no single size pins down the critical point. Right: the Binder cumulant U₄ = 1 − ⟨<span class="fbar">φ</span>⁴⟩/3⟨<span class="fbar">φ</span>²⟩² does not depend on L at the critical point, so the curves for all sizes cross there, at m²<sub>c</sub> = −3.8234. At the largest pair, (256, 512), U₄ = 0.6115 ± 0.0009, against the Ising value 0.61069.</p>
-        </div>
-      </section>
-
       <section class="slide" id="s20">
         <p class="kicker"><span class="num"></span></p>
         <h3>Δσ converges onto 1/8</h3>
         <figure class="fig">
-          <img src="phi4/20.gif" alt="Animation building up Δσ_eff for lattice pairs (L, 2L): Metropolis pairs first, then cluster-plus-reweighting pairs converging onto 1/8, ending at (256, 512) = 0.1250 ± 0.0008." loading="lazy">
+          <img src="phi4/20.gif" alt="Animation building up Δσ_eff for lattice pairs (L, 2L): Metropolis pairs first, then cluster-update pairs converging onto 1/8, ending at (256, 512) = 0.1250 ± 0.0008." loading="lazy">
         </figure>
         <div class="cap">
           <p>For each pair (L, 2L), Δσ<sub>eff</sub> = 1 − ½ log₂[χ(2L)/χ(L)] at the pair's own Binder crossing. Corrections shrink as L grows: the cluster pairs fall from 0.155 at (16, 32) to <strong>0.1250 ± 0.0008 at (256, 512)</strong>. A fit with two correction terms gives Δσ = 0.1244 ± 0.0004 (stat) ± 0.0007 (syst), 0.7σ from 1/8. I chose that fit form after seeing the data, and the systematic error covers the spread of the other acceptable fits.</p>
@@ -367,6 +356,17 @@
 
     <details class="extras" id="extras">
       <summary>Extra figures<span class="hint"><span class="xcount"></span> more, not part of the talk</span></summary>
+
+      <section class="xfig" id="x3">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Locating m²<sub>c</sub>: the Binder curves cross</h3>
+        <figure class="fig">
+          <img src="phi4/03.png" alt="Left: fluctuation peaks for L = 8 to 32 that shift with L. Right: Binder cumulant against m² for L = 8 to 512, all crossing at one point." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Left: each lattice size has its fluctuation peak at a different m², and the peak moves as L grows, so no single size pins down the critical point. Right: the Binder cumulant U₄ = 1 − ⟨<span class="fbar">φ</span>⁴⟩/3⟨<span class="fbar">φ</span>²⟩² does not depend on L at the critical point, so the curves for all sizes cross there, at m²<sub>c</sub> = −3.8234. At the largest pair, (256, 512), U₄ = 0.6115 ± 0.0009, against the Ising value 0.61069.</p>
+        </div>
+      </section>
 
       <section class="xfig" id="x4">
         <p class="kicker"><span class="num"></span></p>
