@@ -84,6 +84,7 @@
     }
     .result .num { display: block; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; white-space: nowrap; }
     .result .what { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }
+    .result .what + .num { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
     .eq { font-family: var(--serif); font-size: 1.15rem; text-align: center; margin: 1.25rem 0; overflow-x: auto; }
     .toc { margin: 0; padding: 0; list-style: none; }
     .toc li { margin: 0 0 0.35rem; }
@@ -198,6 +199,8 @@
         <div class="result">
           <span class="num">Δσ = 0.1244 ± 0.0004 ± 0.0007</span>
           <span class="what">(stat) ± (syst), from lattices up to 512 × 512.<br>Exact value for the 2D Ising universality class: 1/8 = 0.125.</span>
+          <span class="num">m²<sub>c</sub> = −3.8234</span>
+          <span class="what">The critical point at λ = 1, which is unsolved: m²<sub>c</sub> is not universal, so no theory gives its value and it has to be measured. The three largest lattice pairs cross between −3.8237 and −3.8233.</span>
         </div>
         <p>The field φ lives on an L × L periodic lattice and is sampled with probability e<sup>−S[φ]</sup>/Z, where</p>
         <p class="eq">S[φ] = Σ<sub>x</sub> [ ½ Σ<sub>μ</sub> (φ<sub>x+μ</sub> − φ<sub>x</sub>)² + ½ m² φ<sub>x</sub>² + λ φ<sub>x</sub>⁴ ]</p>
@@ -353,9 +356,10 @@
             <tr><th scope="row">Δσ, fit to all pairs</th><td class="v">0.1244 ± 0.0004 ± 0.0007</td><td class="v">1/8 = 0.125</td></tr>
             <tr><th scope="row">Δσ<sub>eff</sub>, largest pair (256, 512)</th><td class="v">0.1250 ± 0.0008</td><td class="v">0.125</td></tr>
             <tr><th scope="row">Binder cumulant U₄ at the crossing (256, 512)</th><td class="v">0.6115 ± 0.0009</td><td class="v">0.61069</td></tr>
+            <tr><th scope="row">Critical point m²<sub>c</sub> at λ = 1</th><td class="v">−3.8234</td><td class="v">none: unsolved</td></tr>
           </tbody>
         </table>
-        <p class="note">The fit is 0.7σ from 1/8 (statistical and systematic errors combined). m²<sub>c</sub> = −3.8234 is not universal, so it has no exact value to compare with.</p>
+        <p class="note">The fit is 0.7σ from 1/8 (statistical and systematic errors combined). m²<sub>c</sub> is not universal, so no exact value exists to compare with; the crossings of the three largest pairs fall between −3.8237 and −3.8233, and the measurement is a result in its own right.</p>
       </div>
 
       <section class="slide" id="s3">
