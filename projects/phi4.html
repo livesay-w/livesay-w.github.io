@@ -284,6 +284,17 @@
         </div>
       </section>
 
+      <section class="slide" id="s14">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>What a cluster is</h3>
+        <figure class="fig">
+          <img src="phi4/14.png" alt="A critical 64 × 64 field before a cluster update, its clusters coloured (the largest covers 71% of sites), and the field afterwards with 85% of sites flipped." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Treat the sign of φ at each site as an Ising spin. Bond equal-sign neighbours at random, with a probability set by the action, then flip each connected cluster with probability ½, leaving |φ| unchanged. Here the largest cluster covers 71% of the lattice, and one update flips 85% of the sites.</p>
+        </div>
+      </section>
+
       <p class="sub">A normalizing flow: general, but limited in L</p>
 
       <section class="slide" id="s24">
@@ -470,17 +481,6 @@
         </figure>
         <div class="cap">
           <p>Consecutive Metropolis configurations differ by a few sites. Flow proposals are drawn independently, so each accepted one is a new lattice. At L = 8 in the disordered phase this gave 1.5× more independent samples per second. That figure times the flow on all cores against Metropolis on one; on a single core the flow is 2–3× slower.</p>
-        </div>
-      </section>
-
-      <section class="xfig" id="x14">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>What a cluster is</h3>
-        <figure class="fig">
-          <img src="phi4/14.png" alt="A critical 64 × 64 field before a cluster update, its clusters coloured (the largest covers 71% of sites), and the field afterwards with 85% of sites flipped." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>Treat the sign of φ at each site as an Ising spin. Bond equal-sign neighbours at random, with a probability set by the action, then flip each connected cluster with probability ½, leaving |φ| unchanged. Here the largest cluster covers 71% of the lattice, and one update flips 85% of the sites.</p>
         </div>
       </section>
 
