@@ -290,14 +290,14 @@
 
       <p class="sub">A normalizing flow: general, but limited in L</p>
 
-      <section class="slide" id="s13">
+      <section class="slide" id="s25">
         <p class="kicker"><span class="num"></span></p>
-        <h3>A normalizing flow: general, but it breaks down at L = 16</h3>
+        <h3>A normalizing flow: 16 small CNNs</h3>
         <figure class="fig">
-          <img src="phi4/13.png" alt="Histograms of the average field φ̄ from flow proposals against the target: at L = 8 they cover every φ̄; at L = 16 there is a gap around φ̄ = 0." loading="lazy">
+          <img src="phi4/25.gif" alt="Animation of the trained L = 8 flow, one coupling layer at a time: a 3 × 3 filter slides over an 8 × 8 lattice of random noise; each layer's CNN reads one checkerboard colour and updates the other. Beside it, the action per site starts at 4 for noise and ends at 0.30, next to 0.30 for real φ⁴ lattices from Metropolis." loading="lazy">
         </figure>
         <div class="cap">
-          <p>The flow is a neural network built from 16 coupling layers, each its own small CNN (3 × 3 filters). Trained on S alone, it turns random noise into whole φ⁴ lattices, and a Metropolis accept/reject step keeps the chain exact. It is general, since it needs no symmetry of S, but it breaks down before Metropolis does. At the critical point, the L = 8 flow covers the whole distribution. At L = 16 none of 500,000 proposals had |<span class="fbar">φ</span>| &lt; 0.26, so U₄ came out at 0.624 against 0.593 (z = +4.5). The training loss only scores configurations the flow already produces, so nothing pushes it into a region it never visits. Training on exact samples closed the hole, but rare, heavily weighted proposals then stalled the chain, at ≥ 247× Metropolis's cost.</p>
+          <p>Metropolis changes one site at a time, so near the critical point it takes forever to reshape the big domains, or to get from one well to the other. A normalizing flow is a neural network, a stack of 16 small CNNs, trained to turn random noise into realistic φ⁴ lattices. Each step it proposes a whole new lattice at once, and an accept/reject step keeps the result exact. It works at L = 8, but at L = 16 it never proposes lattices near <span class="fbar">φ</span> = 0, so it breaks down before Metropolis does.</p>
         </div>
       </section>
 
@@ -456,6 +456,17 @@
         </div>
       </section>
 
+      <section class="xfig" id="x13">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>A normalizing flow: general, but it breaks down at L = 16</h3>
+        <figure class="fig">
+          <img src="phi4/13.png" alt="Histograms of the average field φ̄ from flow proposals against the target: at L = 8 they cover every φ̄; at L = 16 there is a gap around φ̄ = 0." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>The flow is a neural network built from 16 coupling layers, each its own small CNN (3 × 3 filters). Trained on S alone, it turns random noise into whole φ⁴ lattices, and a Metropolis accept/reject step keeps the chain exact. It is general, since it needs no symmetry of S, but it breaks down before Metropolis does. At the critical point, the L = 8 flow covers the whole distribution. At L = 16 none of 500,000 proposals had |<span class="fbar">φ</span>| &lt; 0.26, so U₄ came out at 0.624 against 0.593 (z = +4.5). The training loss only scores configurations the flow already produces, so nothing pushes it into a region it never visits. Training on exact samples closed the hole, but rare, heavily weighted proposals then stalled the chain, at ≥ 247× Metropolis's cost.</p>
+        </div>
+      </section>
+
       <section class="xfig" id="x14">
         <p class="kicker"><span class="num"></span></p>
         <h3>What a cluster is</h3>
@@ -551,7 +562,7 @@
           <img src="phi4/24.png" alt="Four traces of the lattice-average field φ̄ over 3000 steps at L = 8 near the critical point: Metropolis with ±1.5 steps switches sign slowly; Metropolis with ±4 steps switches even more slowly; random whole-lattice proposals are never accepted; the trained flow jumps between positive and negative φ̄ every few steps." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Is the flow just Metropolis with bigger steps? No. At L = 8 near m²<sub>c</sub>, without the global flip, Metropolis with ±1.5 steps accepts 42% of moves, but <span class="fbar">φ</span> takes ~890 sweeps to forget its sign: the whole lattice has to climb over the barrier one site at a time. Wider ±4 steps are worse, since most land uphill and are rejected. Proposing whole random lattices (the flow before training) fails completely: none of 200,000 is accepted. The trained flow also proposes whole lattices, but learned ones that look like φ⁴ configurations: 45% are accepted, and <span class="fbar">φ</span> decorrelates in ~7 proposals, without the flow being told about the φ → −φ symmetry. The catch: one proposal costs more than a sweep, and training breaks down as L grows (<a class="ref" href="#s13">slide 6</a>).</p>
+          <p>Is the flow just Metropolis with bigger steps? No. At L = 8 near m²<sub>c</sub>, without the global flip, Metropolis with ±1.5 steps accepts 42% of moves, but <span class="fbar">φ</span> takes ~890 sweeps to forget its sign: the whole lattice has to climb over the barrier one site at a time. Wider ±4 steps are worse, since most land uphill and are rejected. Proposing whole random lattices (the flow before training) fails completely: none of 200,000 is accepted. The trained flow also proposes whole lattices, but learned ones that look like φ⁴ configurations: 45% are accepted, and <span class="fbar">φ</span> decorrelates in ~7 proposals, without the flow being told about the φ → −φ symmetry. The catch: one proposal costs more than a sweep, and training breaks down as L grows (<a class="ref" href="#x13">extra</a>).</p>
         </div>
       </section>
     </details>
