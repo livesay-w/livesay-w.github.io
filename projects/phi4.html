@@ -45,13 +45,13 @@
     }
     a { color: var(--link); text-underline-offset: 0.18em; }
     a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
     sub, sup { font-size: 0.72em; line-height: 0; }
 
     .wrap { max-width: 76rem; margin: 0 auto; padding: 0 1.5rem; }
     .prose { max-width: 44rem; }
 
-    /* Top bar: back link, act links, present button */
+    /* Top bar: back link, part links, present button */
     .bar {
       position: sticky; top: 0; z-index: 10;
       background: color-mix(in srgb, var(--paper) 92%, transparent);
@@ -85,15 +85,25 @@
     .result .num { display: block; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; white-space: nowrap; }
     .result .what { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }
     .eq { font-family: var(--serif); font-size: 1.15rem; text-align: center; margin: 1.25rem 0; overflow-x: auto; }
-    .toc { columns: 2 16rem; margin: 0; padding: 0; list-style: none; }
-    .toc li { margin: 0 0 0.35rem; break-inside: avoid; }
+    .toc { margin: 0; padding: 0; list-style: none; }
+    .toc li { margin: 0 0 0.35rem; }
     .toc span { color: var(--muted); font-variant-numeric: tabular-nums; display: inline-block; width: 3.6rem; }
     h2.small { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 2rem 0 0.75rem; }
 
-    /* Act dividers */
+    /* Part dividers, and the light sub-headings inside Methods */
     .act { padding: 4rem 0 0.5rem; }
     .act p { margin: 0; color: var(--muted); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
     .act h2 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 2rem; margin: 0.1rem 0 0; }
+    .sub { margin: 2.5rem 0 0; padding-left: 0.9rem; border-left: 3px solid var(--rule); color: var(--muted); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em; }
+
+    /* Results: this work against the known values */
+    .compare { border-collapse: collapse; margin: 1.5rem 0 0; font-variant-numeric: tabular-nums; width: 100%; }
+    .compare th, .compare td { text-align: left; padding: 0.5rem 1.25rem 0.5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    .compare thead th { color: var(--muted); font-weight: 500; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .compare td.v { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; white-space: nowrap; }
+    .compare tbody th { font-weight: 400; }
+    .note { color: var(--muted); font-size: 0.95rem; margin: 0.75rem 0 0; }
+    .prose.intro { max-width: 58rem; }
 
     /* One slide = at most one screen: heading, one figure, short caption */
     .slide {
@@ -105,7 +115,6 @@
     }
     .slide:last-of-type { border-bottom: 0; }
     .kicker { margin: 0 0 0.2rem; color: var(--muted); font-size: 0.85rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-    .kicker .opt { margin-left: 0.6rem; padding: 0 0.4rem; border: 1px solid var(--rule); border-radius: 3px; font-size: 0.75rem; }
     .slide h3 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; line-height: 1.2; margin: 0 0 1rem; }
     .fig {
       position: relative; margin: 0 auto;
@@ -122,14 +131,23 @@
     section.end { padding: 4rem 0 2rem; border-top: 1px solid var(--rule); }
     section.end h2 { font-family: var(--serif); font-weight: 600; font-size: 1.8rem; margin: 0 0 1rem; }
     section.end li { margin: 0 0 0.6rem; }
+
+    /* Extra figures: a drop-down below the talk, not numbered with the slides and not shown in present mode */
+    details.extras { border-top: 1px solid var(--rule); padding: 2rem 0; scroll-margin-top: 3rem; }
+    details.extras > summary { cursor: pointer; font-family: var(--serif); font-size: 1.8rem; font-weight: 600; }
+    details.extras > summary .hint { font-family: var(--sans); font-size: 0.95rem; font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
+    .xfig { padding: 2.25rem 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 3rem; }
+    .xfig:last-child { border-bottom: 0; }
+    .xfig h3 { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; line-height: 1.2; margin: 0 0 0.8rem; }
+    .xfig .fig, .xfig .cap { width: min(100%, 56rem); }
     footer { border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: 0.9rem; }
 
     /* Present mode: full screen, one figure per screen, nothing else */
     .counter { display: none; }
     html.present { scroll-snap-type: y mandatory; scroll-behavior: auto; background: #fff; }
     html.present body { background: #fff; }
-    html.present .bar, html.present header.title, html.present .act,
-    html.present section.end, html.present footer,
+    html.present .bar, html.present header.title, html.present .act, html.present .sub, html.present .intro,
+    html.present section.end, html.present details.extras, html.present footer,
     html.present .kicker, html.present .slide h3, html.present .cap { display: none; }
     html.present .wrap { max-width: none; padding: 0; }
     html.present .slide { height: 100vh; min-height: 0; padding: 0; border: 0; scroll-snap-align: start; scroll-snap-stop: always; align-items: center; }
@@ -141,8 +159,9 @@
 
     @media (max-width: 44rem) {
       .slide { min-height: 0; padding: 2.5rem 0; }
-      .fig, .cap { width: 100%; }
+      .fig, .cap, .xfig .fig, .xfig .cap { width: 100%; }
       .result .num { font-size: 1.3rem; white-space: normal; }
+      .compare td.v { white-space: normal; }
       .bar nav { display: none; }
     }
   </style>
@@ -151,13 +170,11 @@
   <div class="bar">
     <div class="wrap">
       <a href="../index.html">← Projects</a>
-      <nav aria-label="Acts">
-        <a href="#act1">1 · Stage</a>
-        <a href="#act2">2 · Metropolis</a>
-        <a href="#act3">3 · Flow</a>
-        <a href="#act4">4 · Clusters</a>
-        <a href="#act5">5 · Δσ</a>
-        <a href="#act6">6 · Before / after</a>
+      <nav aria-label="Parts">
+        <a href="#act1">1 · Background</a>
+        <a href="#act2">2 · Methods</a>
+        <a href="#act3">3 · Results</a>
+        <a href="#extras">Extras</a>
       </nav>
       <button class="present" type="button" title="Full screen, one figure per screen. Arrow keys or space to move, Esc to leave.">Present ▶</button>
     </div>
@@ -177,32 +194,30 @@
         <p>The field φ lives on an L × L periodic lattice and is sampled with probability e<sup>−S[φ]</sup>/Z, where</p>
         <p class="eq">S[φ] = Σ<sub>x</sub> [ ½ Σ<sub>μ</sub> (φ<sub>x+μ</sub> − φ<sub>x</sub>)² + ½ m² φ<sub>x</sub>² + λ φ<sub>x</sub>⁴ ]</p>
         <p>Lattice units throughout, with λ = 1. Lowering m² plays the role of cooling: the field goes from disordered to ordered at m²<sub>c</sub> ≈ −3.823. In two dimensions this transition is in the Ising universality class, so Δσ has the exact value 1/8, and it serves as the check on the whole pipeline.</p>
-        <p>Each section below is one slide of my talk. <strong>Present ▶</strong> (top right) shows the figures full screen, one at a time.</p>
+        <p>The slides below are my talk, in three parts. <strong>Present ▶</strong> (top right) shows them full screen, one at a time. More figures are in <a href="#extras">Extra figures</a> at the bottom.</p>
       </div>
       <h2 class="small">Contents</h2>
       <ol class="toc">
-        <li><span data-range="act1"></span><a href="#act1">Set the stage</a></li>
-        <li><span data-range="act2"></span><a href="#act2">Metropolis and its hurdles</a></li>
-        <li><span data-range="act3"></span><a href="#act3">A normalizing flow: general, but limited in L</a></li>
-        <li><span data-range="act4"></span><a href="#act4">φ⁴-specific tricks</a></li>
-        <li><span data-range="act5"></span><a href="#act5">Measuring Δσ</a></li>
-        <li><span data-range="act6"></span><a href="#act6">Before and after</a></li>
+        <li><span data-range="act1"></span><a href="#act1">Background: the problem</a></li>
+        <li><span data-range="act2"></span><a href="#act2">Methods: getting to large L</a></li>
+        <li><span data-range="act3"></span><a href="#act3">Results: Δσ against the exact value</a></li>
+        <li><span></span><a href="#extras">Extra figures</a></li>
       </ol>
     </header>
 
     <main>
 
-      <!-- ============ ACT 1 ============ -->
-      <header class="act" id="act1"><p>Act 1</p><h2>Set the stage</h2></header>
+      <!-- ============ PART 1: BACKGROUND ============ -->
+      <header class="act" id="act1"><p>Part 1</p><h2>Background: the problem</h2></header>
 
       <section class="slide" id="s1">
         <p class="kicker"><span class="num"></span></p>
         <h3>m² is the temperature knob</h3>
         <figure class="fig">
-          <img src="phi4/01.png" alt="A double-well potential for one site, beside lattice snapshots of the hot, critical and cold phases." loading="lazy">
+          <img src="phi4/01.png" alt="A double-well potential for one site, beside lattice snapshots of the hot, critical and cold phases, with a colour key for the field value." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Each site carries a number φ<sub>x</sub> sitting in a double well, and the gradient term makes neighbours want to agree. m² sets how strongly, so it acts like temperature. Hot (m² = −2): small, uncorrelated patches. Cold (m² = −4.5): one sign wins. Critical (m²<sub>c</sub>): domains of every size.</p>
+          <p>Each site carries a number φ<sub>x</sub> sitting in a double well, and the gradient term makes neighbours want to agree. m² sets how strongly, so it acts like temperature. Hot (m² = −2): small, uncorrelated patches. Cold (m² = −4.5): one sign wins. Critical (m²<sub>c</sub>): domains of every size. Colour shows φ at each site, from −2 (blue) to +2 (red).</p>
         </div>
       </section>
 
@@ -213,92 +228,38 @@
           <img src="phi4/02.png" alt="Log-log plot of susceptibility against lattice size, with Metropolis points up to L = 32 and an empty axis out to L = 512." loading="lazy">
         </figure>
         <div class="cap">
-          <p>At the critical point the susceptibility χ = V⟨M²⟩ grows as L<sup>2−2Δσ</sup>. For Δσ = 1/8 that is a straight line of slope 7/4 on log-log axes. Plain Metropolis reaches L = 32. <a class="ref" href="#s21">Slide 21</a> fills in the axis out to L = 512.</p>
+          <p>At the critical point the susceptibility χ = V⟨M²⟩ grows as L<sup>2−2Δσ</sup>, where Δσ, the scaling dimension of the field, is universal. For the 2D Ising class it is exactly 1/8: a straight line of slope 7/4 on log-log axes. Finite-size corrections fade slowly, so large L is needed, but plain Metropolis stops at L = 32.</p>
         </div>
       </section>
 
-      <section class="slide" id="s3">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>Finding m²<sub>c</sub>: the Binder crossing</h3>
-        <figure class="fig">
-          <img src="phi4/03.png" alt="Left: fluctuation peaks for L = 8 to 32 that shift with L. Right: Binder cumulant against m² for L = 8 to 512, all crossing at one point." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>Left: each lattice size has its fluctuation peak at a different m², and the peak moves as L grows, so no single size pins down the critical point. Right: the Binder cumulant U₄ = 1 − ⟨M⁴⟩/3⟨M²⟩² does not depend on L at the critical point, so the curves for all sizes cross there, at m²<sub>c</sub> = −3.8234. At the largest pair, (256, 512), U₄ = 0.6115 ± 0.0009, against the Ising value 0.61069.</p>
-        </div>
-      </section>
+      <!-- ============ PART 2: METHODS ============ -->
+      <header class="act" id="act2"><p>Part 2</p><h2>Methods: getting to large L</h2></header>
 
-      <!-- ============ ACT 2 ============ -->
-      <header class="act" id="act2"><p>Act 2</p><h2>Metropolis and its hurdles</h2></header>
-
-      <section class="slide" id="s4">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>The acceptance rule</h3>
-        <figure class="fig">
-          <img src="phi4/04.png" alt="Three random walks in a double well: accepting every move, accepting only downhill moves, and the Metropolis rule." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>Accept every proposed move and the field wanders off. Accept only moves that lower S and it freezes in a well. Metropolis accepts uphill moves with probability e<sup>−ΔS</sup>: it gives ⟨φ²⟩ = 1.0241, against the exact 1.0247.</p>
-        </div>
-      </section>
+      <p class="sub">Metropolis, and why it stalls</p>
 
       <section class="slide" id="s5">
         <p class="kicker"><span class="num"></span></p>
-        <h3>Time spent ∝ e<sup>−S</sup></h3>
+        <h3>Metropolis: time spent ∝ e<sup>−S</sup></h3>
         <figure class="fig">
           <img src="phi4/05.gif" alt="Animation of a Metropolis walk over the exact probability density of a 2 × 2 lattice, beside a histogram of time spent that fills in the exact e^−S curve." loading="lazy">
         </figure>
         <div class="cap">
-          <p>On a 2 × 2 lattice e<sup>−S</sup> is known exactly. Left: the walk through the values of one site and its neighbour, over the exact density in grey. Right: over 10⁶ sweeps, the time spent at each value of φ fills in e<sup>−S</sup>.</p>
-        </div>
-      </section>
-
-      <section class="slide" id="s6">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>Hurdle 1: stuck in one well</h3>
-        <figure class="fig">
-          <img src="phi4/06.png" alt="Magnetization history in the ordered phase: local updates stay at positive M; with a global flip the chain visits both signs." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>In the cold phase, moving the whole lattice from M &gt; 0 to M &lt; 0 one site at a time means climbing a barrier that grows with L, so local updates never do it. S is unchanged under φ → −φ, so a global flip is always allowed: M &gt; 0 goes from 100% of the time to 51%, and ⟨|M|⟩ is unchanged.</p>
-        </div>
-      </section>
-
-      <section class="slide" id="s7">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>Hurdle 2: critical slowing down</h3>
-        <figure class="fig">
-          <img src="phi4/07.png" alt="Metropolis |M| time series at the critical point for L = 8 and L = 32; the larger lattice decorrelates far more slowly." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>At m²<sub>c</sub> the chain forgets its past ever more slowly as L grows. The autocorrelation time is 47 sweeps at L = 8 and 715 sweeps at L = 32.</p>
+          <p>Metropolis proposes a small random change to one site's φ and accepts it with probability min(1, e<sup>−ΔS</sup>); one pass over every site is a sweep. The aim is not the minimum of S, but to visit each configuration in proportion to e<sup>−S</sup>. On a 2 × 2 lattice, where e<sup>−S</sup> is known exactly, the time spent at each value of φ fills in the exact curve.</p>
         </div>
       </section>
 
       <section class="slide" id="s8">
         <p class="kicker"><span class="num"></span></p>
-        <h3>What slowing down looks like</h3>
+        <h3>At the critical point it stalls</h3>
         <figure class="fig">
-          <img src="phi4/08.gif" alt="Animation of a 128 × 128 field at the critical point under Metropolis: small spots flicker while large domains stay frozen." loading="lazy">
+          <img src="phi4/08.gif" alt="Animation of a 128 × 128 field at the critical point under Metropolis: small spots flicker while large domains stay frozen, and M barely changes." loading="lazy">
         </figure>
         <div class="cap">
-          <p>An L = 128 field at m²<sub>c</sub> under Metropolis. Small spots flicker, but large domains barely move, and M hardly changes over the whole movie. A local update changes one site at a time, so reshaping a large domain takes many sweeps.</p>
+          <p>An L = 128 field at m²<sub>c</sub> under Metropolis: small spots flicker, but the large domains barely move. Reshaping a domain one site at a time takes about L² sweeps (47 at L = 8, 715 at L = 32), so at L = 512 one independent sample would cost about 3 CPU-hours.</p>
         </div>
       </section>
 
-      <section class="slide" id="s9">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>The bill: cost per independent sample</h3>
-        <figure class="fig">
-          <img src="phi4/09.png" alt="Metropolis cost per independent sample against L, growing as a power law and extrapolated to L = 512." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>Measured for L = 8 to 32, then extrapolated with τ ∝ L<sup>1.97</sup>. Each sweep also costs more as the lattice grows, so at L = 512 one independent sample would take about 3 CPU-hours.</p>
-        </div>
-      </section>
-
-      <!-- ============ ACT 3 ============ -->
-      <header class="act" id="act3"><p>Act 3</p><h2>A normalizing flow: general, but limited in L</h2></header>
+      <p class="sub">A normalizing flow: general, but limited in L</p>
 
       <section class="slide" id="s10">
         <p class="kicker"><span class="num"></span></p>
@@ -307,29 +268,7 @@
           <img src="phi4/10.gif" alt="Animation of one sample of Gaussian noise passing through the 16 layers of the trained flow and becoming a φ⁴ field configuration." loading="lazy">
         </figure>
         <div class="cap">
-          <p>A normalizing flow is an invertible map from Gaussian noise to field configurations, with an exactly known probability for each output. Mine has 16 checkerboard coupling layers. Each layer rescales and shifts half the sites, using a small convolutional network that looks only at the other half. It is trained against the action alone, so no samples are needed.</p>
-        </div>
-      </section>
-
-      <section class="slide" id="s11">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>Training</h3>
-        <figure class="fig">
-          <img src="phi4/11.png" alt="One L = 8 sample before training, after training and from Metropolis, beside histograms of the action of 50,000 samples: after training the flow matches Metropolis." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>At L = 8 and m² = −2, training moves the flow's samples from noise (grey) onto the same action distribution as Metropolis. The flow is not perfect, so each proposal goes through an accept/reject step, which makes the chain exact. With it, all nine observables I checked agree with Metropolis.</p>
-        </div>
-      </section>
-
-      <section class="slide" id="s12">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>Every accepted proposal is a fresh lattice</h3>
-        <figure class="fig">
-          <img src="phi4/12.gif" alt="|M| over 120 steps: Metropolis changes a little every sweep, while the flow chain jumps to a brand-new lattice at each accepted proposal and stays flat on rejections." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>Consecutive Metropolis configurations differ by a few sites. Flow proposals are drawn independently, so each accepted one is a new lattice. At L = 8 in the disordered phase this gave 1.5× more independent samples per second. That figure times the flow on all cores against Metropolis on one; on a single core the flow is 2–3× slower.</p>
+          <p>A normalizing flow is an invertible map from Gaussian noise to field configurations, with an exactly known probability for each output. Mine stacks 16 checkerboard layers; each rescales and shifts half the sites using a small convolutional network that sees only the other half. It is trained on the action alone, and an accept/reject step on its proposals keeps the chain exact. Each accepted proposal is a whole new lattice: at L = 8, away from the critical point, that gave 1.5× more independent samples per second than Metropolis (flow on all cores, Metropolis on one).</p>
         </div>
       </section>
 
@@ -344,39 +283,16 @@
         </div>
       </section>
 
-      <!-- ============ ACT 4 ============ -->
-      <header class="act" id="act4"><p>Act 4</p><h2>φ⁴-specific tricks</h2></header>
-
-      <section class="slide" id="s14">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>What a cluster is</h3>
-        <figure class="fig">
-          <img src="phi4/14.png" alt="A critical 64 × 64 field before a cluster update, its clusters coloured (the largest covers 71% of sites), and the field afterwards with 85% of sites flipped." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>Treat the sign of φ at each site as an Ising spin. Bond equal-sign neighbours at random, with a probability set by the action, then flip each connected cluster with probability ½, leaving |φ| unchanged. Here the largest cluster covers 71% of the lattice, and one update flips 85% of the sites. This relies on the φ → −φ symmetry, which a general theory may not have.</p>
-        </div>
-      </section>
+      <p class="sub">φ⁴-specific tricks</p>
 
       <section class="slide" id="s15">
         <p class="kicker"><span class="num"></span></p>
-        <h3>Same start, same CPU time</h3>
+        <h3>Cluster updates: flip whole domains at once</h3>
         <figure class="fig">
           <img src="phi4/15.gif" alt="Side-by-side animation from the same L = 128 starting field at equal CPU time: under Metropolis the domains stay frozen and |M| barely moves; under cluster updates the domains churn and |M| ranges widely." loading="lazy">
         </figure>
         <div class="cap">
-          <p>The field from <a class="ref" href="#s8">slide 8</a>, run for equal CPU time (2 Metropolis sweeps or 1 cluster update per frame). Under Metropolis the domains stay frozen and |M| sits near zero. Under clusters the domains churn and |M| moves across its whole range.</p>
-        </div>
-      </section>
-
-      <section class="slide" id="s16">
-        <p class="kicker"><span class="num"></span><span class="opt">extra</span></p>
-        <h3>The same, in numbers</h3>
-        <figure class="fig">
-          <img src="phi4/16.png" alt="|M| against CPU time at L = 32 for Metropolis and the cluster algorithm." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>|M| over 3 CPU-seconds at L = 32 on one core: 18 independent samples with Metropolis, 217 with clusters, 12× more.</p>
+          <p>Bond equal-sign neighbours at random, with a probability set by the action, then flip each connected cluster with probability ½. This uses the φ → −φ symmetry, which a general theory may not have. Same start as <a class="ref" href="#s8">slide 4</a>, same CPU time (one cluster update costs about two sweeps): under Metropolis |M| barely moves, under clusters the domains churn. At L = 512 clusters are ~4,200× cheaper per independent sample.</p>
         </div>
       </section>
 
@@ -387,11 +303,152 @@
           <img src="phi4/17.png" alt="Left: histograms of ½φ² per site for the 8 chains at L = 512, overlapping. Right: Binder cumulant for L = 256 and 512 from one chain per grid point, with the reweighted curves crossing between grid points." loading="lazy">
         </figure>
         <div class="cap">
-          <p>A chain run at one m² also says what the theory looks like at nearby m²: reweight each sample by e<sup>−ΔS</sup>. That works only where neighbouring chains overlap, as the 8 chains at L = 512 do (left). Combining all chains gives a continuous curve, so the crossing is found between grid points instead of by interpolating (right). That halved the error on Δσ.</p>
+          <p>A chain run at one m² also says what the theory looks like at nearby m²: reweight each sample by e<sup>−ΔS</sup>. That works where neighbouring chains overlap, as the 8 chains at L = 512 do (left). Combining all chains gives a continuous curve, so the crossing is found between grid points (right); that halved the error on Δσ. Together, clusters and reweighting turned 2.2 CPU-years of Metropolis into 8 hours for the L = 128 and 256 data.</p>
         </div>
       </section>
 
-      <section class="slide" id="s18">
+      <!-- ============ PART 3: RESULTS ============ -->
+      <header class="act" id="act3"><p>Part 3</p><h2>Results: Δσ against the exact value</h2></header>
+
+      <div class="prose intro">
+        <table class="compare">
+          <thead><tr><th scope="col"></th><th scope="col">This work</th><th scope="col">Exact (2D Ising)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Δσ, fit to all pairs</th><td class="v">0.1244 ± 0.0004 ± 0.0007</td><td class="v">1/8 = 0.125</td></tr>
+            <tr><th scope="row">Δσ<sub>eff</sub>, largest pair (256, 512)</th><td class="v">0.1250 ± 0.0008</td><td class="v">0.125</td></tr>
+            <tr><th scope="row">Binder cumulant U₄ at the crossing (256, 512)</th><td class="v">0.6115 ± 0.0009</td><td class="v">0.61069</td></tr>
+          </tbody>
+        </table>
+        <p class="note">The fit is 0.7σ from 1/8 (statistical and systematic errors combined). m²<sub>c</sub> = −3.8234 is not universal, so it has no exact value to compare with.</p>
+      </div>
+
+      <section class="slide" id="s3">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Locating m²<sub>c</sub>: the Binder curves cross</h3>
+        <figure class="fig">
+          <img src="phi4/03.png" alt="Left: fluctuation peaks for L = 8 to 32 that shift with L. Right: Binder cumulant against m² for L = 8 to 512, all crossing at one point." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Left: each lattice size has its fluctuation peak at a different m², and the peak moves as L grows, so no single size pins down the critical point. Right: the Binder cumulant U₄ = 1 − ⟨M⁴⟩/3⟨M²⟩² does not depend on L at the critical point, so the curves for all sizes cross there, at m²<sub>c</sub> = −3.8234. At the largest pair, (256, 512), U₄ = 0.6115 ± 0.0009, against the Ising value 0.61069.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="s20">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Δσ converges onto 1/8</h3>
+        <figure class="fig">
+          <img src="phi4/20.gif" alt="Animation building up Δσ_eff for lattice pairs (L, 2L): Metropolis pairs first, then cluster-plus-reweighting pairs converging onto 1/8, ending at (256, 512) = 0.1250 ± 0.0008." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>For each pair (L, 2L), Δσ<sub>eff</sub> = 1 − ½ log₂[χ(2L)/χ(L)] at the pair's own Binder crossing. Corrections shrink as L grows: the cluster pairs fall from 0.155 at (16, 32) to <strong>0.1250 ± 0.0008 at (256, 512)</strong>. A fit with two correction terms gives Δσ = 0.1244 ± 0.0004 (stat) ± 0.0007 (syst), 0.7σ from 1/8. I chose that fit form after seeing the data, and the systematic error covers the spread of the other acceptable fits.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <section class="end prose" id="takeaways">
+      <h2>Takeaways</h2>
+      <ul>
+        <li><strong>The result matches the exact value.</strong> Δσ = 0.1244 ± 0.0004 (stat) ± 0.0007 (syst) against 1/8, and the largest pair alone gives 0.1250 ± 0.0008.</li>
+        <li><strong>A general method hits a wall.</strong> The normalizing flow is exact and needs no data, but at the critical point it develops a blind spot by L = 16, and closing that spot made it far slower than Metropolis.</li>
+        <li><strong>Using the physics pays.</strong> Cluster updates, which use the φ → −φ symmetry, remove critical slowing down. Reweighting gets more out of every sample. Together they reached L = 512 on a laptop.</li>
+        <li><strong>Every step had a check that could fail.</strong> Examples: exact answers on tiny lattices and in the free theory, two independent codes agreeing, and held-out chains predicted from their neighbours. Some checks did fail, and the reasons are written up in the project log.</li>
+      </ul>
+      <p><a href="https://github.com/livesay-w/COMP2026/tree/main/agentic/10_phi4_theory_normalizing_flow">Code and full project log on GitHub</a></p>
+    </section>
+
+    <details class="extras" id="extras">
+      <summary>Extra figures<span class="hint"><span class="xcount"></span> more, not part of the talk</span></summary>
+
+      <section class="xfig" id="x4">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>The acceptance rule</h3>
+        <figure class="fig">
+          <img src="phi4/04.png" alt="Three random walks in a double well: accepting every move, accepting only downhill moves, and the Metropolis rule." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Accept every proposed move and the field wanders off. Accept only moves that lower S and it freezes in a well. Metropolis accepts uphill moves with probability e<sup>−ΔS</sup>: it gives ⟨φ²⟩ = 1.0241, against the exact 1.0247.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x6">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Stuck in one well, and the global flip</h3>
+        <figure class="fig">
+          <img src="phi4/06.png" alt="Magnetization history in the ordered phase: local updates stay at positive M; with a global flip the chain visits both signs." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>In the cold phase, moving the whole lattice from M &gt; 0 to M &lt; 0 one site at a time means climbing a barrier that grows with L, so local updates never do it. S is unchanged under φ → −φ, so a global flip is always allowed: M &gt; 0 goes from 100% of the time to 51%, and ⟨|M|⟩ is unchanged.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x7">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Critical slowing down, measured</h3>
+        <figure class="fig">
+          <img src="phi4/07.png" alt="Metropolis |M| time series at the critical point for L = 8 and L = 32; the larger lattice decorrelates far more slowly." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>At m²<sub>c</sub> the chain forgets its past ever more slowly as L grows. The autocorrelation time is 47 sweeps at L = 8 and 715 sweeps at L = 32.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x9">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>The bill: Metropolis cost per independent sample</h3>
+        <figure class="fig">
+          <img src="phi4/09.png" alt="Metropolis cost per independent sample against L, growing as a power law and extrapolated to L = 512." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Measured for L = 8 to 32, then extrapolated with τ ∝ L<sup>1.97</sup>. Each sweep also costs more as the lattice grows, so at L = 512 one independent sample would take about 3 CPU-hours.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x11">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Training the flow</h3>
+        <figure class="fig">
+          <img src="phi4/11.png" alt="One L = 8 sample before training, after training and from Metropolis, beside histograms of the action of 50,000 samples: after training the flow matches Metropolis." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>At L = 8 and m² = −2, training moves the flow's samples from noise (grey) onto the same action distribution as Metropolis. The flow is not perfect, so each proposal goes through an accept/reject step, which makes the chain exact. With it, all nine observables I checked agree with Metropolis.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x12">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Every accepted flow proposal is a fresh lattice</h3>
+        <figure class="fig">
+          <img src="phi4/12.gif" alt="Side-by-side L = 8 chains: Metropolis changes the lattice a little every sweep, while the flow chain jumps to a brand-new lattice at each accepted proposal and keeps the old one on rejections." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Consecutive Metropolis configurations differ by a few sites. Flow proposals are drawn independently, so each accepted one is a new lattice. At L = 8 in the disordered phase this gave 1.5× more independent samples per second. That figure times the flow on all cores against Metropolis on one; on a single core the flow is 2–3× slower.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x14">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>What a cluster is</h3>
+        <figure class="fig">
+          <img src="phi4/14.png" alt="A critical 64 × 64 field before a cluster update, its clusters coloured (the largest covers 71% of sites), and the field afterwards with 85% of sites flipped." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Treat the sign of φ at each site as an Ising spin. Bond equal-sign neighbours at random, with a probability set by the action, then flip each connected cluster with probability ½, leaving |φ| unchanged. Here the largest cluster covers 71% of the lattice, and one update flips 85% of the sites.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x16">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Clusters vs Metropolis, in numbers</h3>
+        <figure class="fig">
+          <img src="phi4/16.png" alt="|M| against CPU time at L = 32 for Metropolis and the cluster algorithm." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>|M| over 3 CPU-seconds at L = 32 on one core: 18 independent samples with Metropolis, 217 with clusters, 12× more.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x18">
         <p class="kicker"><span class="num"></span></p>
         <h3>Cost against L: Metropolis vs clusters</h3>
         <figure class="fig">
@@ -402,7 +459,7 @@
         </div>
       </section>
 
-      <section class="slide" id="s19">
+      <section class="xfig" id="x19">
         <p class="kicker"><span class="num"></span></p>
         <h3>The cost ladder</h3>
         <figure class="fig">
@@ -413,35 +470,18 @@
         </div>
       </section>
 
-      <!-- ============ ACT 5 ============ -->
-      <header class="act" id="act5"><p>Act 5</p><h2>Measuring Δσ</h2></header>
-
-      <section class="slide" id="s20">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>Δσ, pair by pair</h3>
-        <figure class="fig">
-          <img src="phi4/20.gif" alt="Animation building up Δσ_eff for lattice pairs (L, 2L): Metropolis pairs first, then cluster-plus-reweighting pairs converging onto 1/8, ending at (256, 512) = 0.1250 ± 0.0008." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>For each pair (L, 2L), Δσ<sub>eff</sub> = 1 − ½ log₂[χ(2L)/χ(L)] at the pair's own Binder crossing. Corrections shrink as L grows: the cluster pairs fall from 0.155 at (16, 32) to <strong>0.1250 ± 0.0008 at (256, 512)</strong>. A fit with two correction terms gives Δσ = 0.1244 ± 0.0004 (stat) ± 0.0007 (syst), 0.7σ from 1/8. I chose that fit form after seeing the data, and the systematic error covers the spread of the other acceptable fits.</p>
-        </div>
-      </section>
-
-      <section class="slide" id="s21">
+      <section class="xfig" id="x21">
         <p class="kicker"><span class="num"></span></p>
         <h3>χ ∝ L<sup>7/4</sup> over a 64× range in L</h3>
         <figure class="fig">
           <img src="phi4/21.png" alt="Left: susceptibility at the critical point from L = 8 to 512 on a line of slope 7/4. Right: χ/L^(7/4), nearly flat." loading="lazy">
         </figure>
         <div class="cap">
-          <p>The axis from <a class="ref" href="#s2">slide 2</a>, filled in: χ at m²<sub>c</sub> from L = 8 to 512 on a line of slope 7/4 = 2 − 2 · (1/8). Right: a pure power law would make χ/L<sup>7/4</sup> flat; the slight drift is the finite-size correction fitted on <a class="ref" href="#s20">slide 20</a>.</p>
+          <p>The axis from <a class="ref" href="#s2">slide 2</a>, filled in: χ at m²<sub>c</sub> from L = 8 to 512 on a line of slope 7/4 = 2 − 2 · (1/8). Right: a pure power law would make χ/L<sup>7/4</sup> flat; the slight drift is the finite-size correction fitted on <a class="ref" href="#s20">slide 10</a>.</p>
         </div>
       </section>
 
-      <!-- ============ ACT 6 ============ -->
-      <header class="act" id="act6"><p>Act 6</p><h2>Before and after</h2></header>
-
-      <section class="slide" id="s22">
+      <section class="xfig" id="x22">
         <p class="kicker"><span class="num"></span></p>
         <h3>256× more sites at the critical point</h3>
         <figure class="fig">
@@ -452,28 +492,17 @@
         </div>
       </section>
 
-      <section class="slide" id="s23">
-        <p class="kicker"><span class="num"></span><span class="opt">extra</span></p>
+      <section class="xfig" id="x23">
+        <p class="kicker"><span class="num"></span></p>
         <h3>Every method moves Δσ closer to 1/8</h3>
         <figure class="fig">
           <img src="phi4/23.png" alt="Left: Δσ at each stage (Metropolis with L ≤ 32, plus cluster, plus reweighting, plus L = 512) approaching 1/8. Right: the statistical error falling from 0.0085 to 0.0004." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Δσ from the fit at each stage (left) and its statistical error (right). Metropolis alone (L ≤ 32) leaves an error of 0.0085. Adding clusters up to L = 256, then reweighting, then L = 512 brings Δσ onto 1/8 and the error down to 0.0004, about 20× smaller.</p>
+          <p>Δσ from the fit at each stage (left) and its statistical error (right). Metropolis alone (L ≤ 32) leaves an error of 0.0085; with only three pairs it allows just one correction term. Adding clusters up to L = 256, then reweighting, then L = 512 brings Δσ onto 1/8 and the error down to 0.0004, about 20× smaller.</p>
         </div>
       </section>
-
-    </main>
-
-    <section class="end prose" id="takeaways">
-      <h2>Takeaways</h2>
-      <ul>
-        <li><strong>A general method hits a wall.</strong> The normalizing flow is exact and needs no data, but at the critical point it develops a blind spot by L = 16, and closing that spot made it far slower than Metropolis.</li>
-        <li><strong>Using the physics pays.</strong> Cluster updates, which use the φ → −φ symmetry, remove critical slowing down. Reweighting gets more out of every sample. Together they reached L = 512 on a laptop.</li>
-        <li><strong>Every step had a check that could fail.</strong> Examples: exact answers on tiny lattices and in the free theory, two independent codes agreeing, and held-out chains predicted from their neighbours. Some checks did fail, and the reasons are written up in the project log.</li>
-      </ul>
-      <p><a href="https://github.com/livesay-w/COMP2026/tree/main/agentic/10_phi4_theory_normalizing_flow">Code and full project log on GitHub</a></p>
-    </section>
+    </details>
 
     <footer><a href="../index.html">← All projects</a></footer>
   </div>
@@ -481,14 +510,19 @@
   <p class="counter" aria-live="polite"></p>
 
   <script>
-    // Numbering: computed from the slides on the page, so cutting a section renumbers everything.
+    // Numbering: computed from the page, so moving a figure between the talk and the extras renumbers everything.
     (function () {
       const slides = Array.from(document.querySelectorAll(".slide"));
+      const extras = Array.from(document.querySelectorAll(".xfig"));
       const num = new Map(slides.map((s, i) => [s.id, i + 1]));
+      const xnum = new Map(extras.map((s, i) => [s.id, i + 1]));
       slides.forEach((s, i) => { s.querySelector(".num").textContent = (i + 1) + " / " + slides.length; });
+      extras.forEach((s, i) => { s.querySelector(".num").textContent = "Extra " + (i + 1) + " / " + extras.length; });
+      document.querySelector(".xcount").textContent = extras.length;
       document.querySelectorAll("a.ref").forEach(a => {
-        const n = num.get(a.getAttribute("href").slice(1));
-        if (n) a.textContent = a.textContent.replace(/\d+/, n);
+        const id = a.getAttribute("href").slice(1);
+        if (num.has(id)) a.textContent = a.textContent.replace(/\d+/, num.get(id));
+        else if (xnum.has(id)) a.textContent = a.textContent.replace(/(s|S)lide \d+/, (m, s) => (s === "S" ? "E" : "e") + "xtra " + xnum.get(id));
         else a.replaceWith(document.createTextNode(a.textContent.replace(/^(s|S)lide \d+/, "$1lide (cut)")));
       });
       document.querySelectorAll("[data-range]").forEach(span => {
@@ -498,6 +532,11 @@
           if (el.classList.contains("slide")) mine.push(num.get(el.id));
         span.textContent = mine.length > 1 ? mine[0] + "–" + mine[mine.length - 1] : (mine[0] || "");
       });
+      // A link to an extra figure (or to the drop-down) opens it first
+      const box = document.getElementById("extras");
+      function openFor(hash) { if (hash && box.querySelector(hash) || hash === "#extras") box.open = true; }
+      document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => openFor(a.getAttribute("href"))));
+      openFor(location.hash);
     })();
 
     // Present mode: full screen, scroll snaps one slide per screen, arrows/space/page keys move between slides.
@@ -509,7 +548,7 @@
       const navLinks = Array.from(document.querySelectorAll(".bar nav a"));
       let current = 0;
 
-      // Track which slide is on screen (for present-mode keys and the act links in the bar)
+      // Track which slide is on screen (for present-mode keys and the part links in the bar)
       const seen = new IntersectionObserver(entries => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
@@ -529,8 +568,8 @@
       function enter() {
         const start = current;
         root.classList.add("present");
-        // Present mode shows every figure at once, so load them all now
-        document.querySelectorAll(".fig img").forEach(img => img.loading = "eager");
+        // Present mode shows every slide's figure at once, so load them all now
+        document.querySelectorAll(".slide .fig img").forEach(img => img.loading = "eager");
         if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
         requestAnimationFrame(() => go(start));
       }
