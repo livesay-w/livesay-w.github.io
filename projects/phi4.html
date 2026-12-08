@@ -85,7 +85,15 @@
     .result .num { display: block; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; white-space: nowrap; }
     .result .what { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }
     .result .what + .num { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
-    .eq { font-family: var(--serif); font-size: 1.15rem; text-align: center; margin: 1.25rem 0; overflow-x: auto; }
+    .eq { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 0 0.25em;
+          font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", var(--serif); font-size: 1.85rem;
+          line-height: 1.25; margin: 1.75rem 0 2rem; }
+    .eq .t { display: inline-flex; flex-direction: column; align-items: center; }
+    .eq .m { white-space: nowrap; }
+    .eq sub { font-size: 0.6em; }
+    .eq small { font-family: var(--sans); font-size: 0.85rem; line-height: 1.3; color: var(--muted); margin-top: 0.45rem;
+                max-width: 14rem; text-align: center; }
+    @media (max-width: 640px) { .eq { font-size: 1.45rem; } }
     .toc { margin: 0; padding: 0; list-style: none; }
     .toc li { margin: 0 0 0.35rem; }
     .toc span { color: var(--muted); font-variant-numeric: tabular-nums; display: inline-block; width: 3.6rem; }
@@ -196,7 +204,7 @@
       <p class="eyebrow">Computational Physics (PHYS 7321) · Portfolio project 1 of 3</p>
       <h1>Reaching the critical point of φ⁴ theory</h1>
       <div class="prose">
-        <p class="lede">At a critical point, fluctuations exist on every length scale, and local Monte Carlo slows to a crawl just where the physics is. I set out to measure two numbers there: the critical point m²<sub>c</sub> itself, and the universal number Δσ, the scaling dimension of the field. Δσ sets how fast the fluctuations grow with the lattice size L: the susceptibility χ = V⟨<span class="fbar">φ</span>²⟩, where <span class="fbar">φ</span> is φ averaged over the lattice and V = L², grows as χ ∝ L<sup>2−2Δσ</sup> at the critical point. To reach large L, I tried three ways around the slowdown: a normalizing flow, cluster updates, and reweighting.</p>
+        <p class="lede">At a critical point, fluctuations exist on every length scale, and local Monte Carlo slows to a crawl just where the physics is. I set out to measure two numbers there: the critical point m²<sub>c</sub> itself, and the universal number Δσ, the scaling dimension of the field. The susceptibility χ = V⟨<span class="fbar">φ</span>²⟩, where <span class="fbar">φ</span> is φ averaged over the lattice and V = L², measures how many sites fluctuate together, like a stadium crowd: random clapping makes a steady hum, but sections clapping in sync make the total volume swing. Δσ sets how fast χ grows with the lattice size L at the critical point: χ ∝ L<sup>2−2Δσ</sup>. To reach large L, I tried three ways around the slowdown: a normalizing flow, cluster updates, and reweighting.</p>
         <div class="result">
           <span class="num">Δσ = 0.1244 ± 0.0004 ± 0.0007</span>
           <span class="what">(stat) ± (syst), from lattices up to 512 × 512.<br>Exact value for the 2D Ising universality class: 1/8 = 0.125.</span>
@@ -204,7 +212,13 @@
           <span class="what">The critical point at λ = 1, which is unsolved: m²<sub>c</sub> is not universal, so no theory gives its value and it has to be measured. The three largest lattice pairs cross between −3.8237 and −3.8233.</span>
         </div>
         <p>The field φ lives on an L × L periodic lattice and is sampled with probability e<sup>−S[φ]</sup>/Z, where</p>
-        <p class="eq">S[φ] = Σ<sub>x</sub> [ ½ Σ<sub>μ</sub> (φ<sub>x+μ</sub> − φ<sub>x</sub>)² + ½ m² φ<sub>x</sub>² + λ φ<sub>x</sub>⁴ ]</p>
+        <div class="eq" role="math" aria-label="S of phi equals the sum over sites x of: one half the sum over directions mu of (phi at x plus mu minus phi at x) squared, plus one half m squared phi x squared, plus lambda phi x to the fourth">
+          <span class="t"><span class="m">S[φ] = Σ<sub>x</sub> [</span></span>
+          <span class="t"><span class="m">½ Σ<sub>μ</sub> (φ<sub>x+μ</sub> − φ<sub>x</sub>)²</span><small>neighbours want to agree</small></span>
+          <span class="t"><span class="m">+</span></span>
+          <span class="t"><span class="m">½ m² φ<sub>x</sub>² + λ φ<sub>x</sub>⁴</span><small>the double well at each site; m² is the temperature knob, λ = 1</small></span>
+          <span class="t"><span class="m">]</span></span>
+        </div>
         <p>Lattice units throughout, with λ = 1. Lowering m² plays the role of cooling: the field goes from disordered to ordered at m²<sub>c</sub> ≈ −3.823. In two dimensions this transition is in the Ising universality class, so Δσ has the exact value 1/8, and it serves as the check on the whole pipeline.</p>
         <p>The slides below are my talk, in three parts. <strong>Present ▶</strong> (top right) shows them full screen, one at a time. More figures are in <a href="#extras">Extra figures</a> at the bottom.</p>
       </div>
