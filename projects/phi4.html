@@ -97,6 +97,7 @@
     .known h3 { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.6rem; }
     .known ul { margin: 0; padding-left: 1.1rem; }
     .known li { margin: 0 0 0.6rem; font-size: 0.98rem; }
+    .fbar { text-decoration: overline; text-decoration-thickness: 0.07em; }  /* phi-bar: lattice-average field */
     .known-lead { max-width: 44rem; margin: 0 0 0.5rem; }
 
     /* Part dividers, and the light sub-headings inside Methods */
@@ -220,7 +221,7 @@
         <div>
           <h3>Unknown</h3>
           <ul>
-            <li><strong>What a typical field looks like.</strong> Scoring a lattice is easy; finding the likely ones is not. An L = 512 lattice has 262,144 sites, so e<sup>−S</sup> lives in a 262,144-dimensional space, and its normalization Z = ∫ e<sup>−S</sup> dφ cannot be computed. Averages like ⟨M²⟩ need samples, which is what the methods produce.</li>
+            <li><strong>What a typical field looks like.</strong> Scoring a lattice is easy; finding the likely ones is not. An L = 512 lattice has 262,144 sites, so e<sup>−S</sup> lives in a 262,144-dimensional space, and its normalization Z = ∫ e<sup>−S</sup> dφ cannot be computed. Averages like ⟨<span class="fbar">φ</span>²⟩, where <span class="fbar">φ</span> = (1/V) Σ<sub>x</sub> φ<sub>x</sub> is φ averaged over the lattice, need samples, which is what the methods produce.</li>
             <li><strong>Where the critical point is.</strong> m²<sub>c</sub> is not given. The classical picture, with no fluctuations, puts the transition at m² = 0; fluctuations move it to about −3.82, and it has to be measured (<a class="ref" href="#s3">slide 8</a>).</li>
             <li><strong>Δσ</strong>, as far as the simulation is concerned: nothing in the code is told its value.</li>
           </ul>
@@ -251,12 +252,12 @@
         <p class="kicker"><span class="num"></span></p>
         <h3>m² is the temperature knob</h3>
         <figure class="fig">
-          <img src="phi4/01.png" alt="Top left: the double-well potential of one site, beside its Ising limit, where the wells shrink to two spikes at plus and minus 1. Below it the whole-lattice analogue, minus the log of the probability of each magnetization M for L = 8, which in the cold phase has a barrier of about 9. Right: lattice snapshots of the hot, critical and cold phases, with a colour key for the field value." loading="lazy">
+          <img src="phi4/01.png" alt="Top left: the double-well potential of one site, beside its Ising limit, where the wells shrink to two spikes at plus and minus 1. Below it the whole-lattice analogue, minus the log of the probability of each value of the lattice-average field φ̄ for L = 8, which in the cold phase has a barrier of about 9. Right: lattice snapshots of the hot, critical and cold phases, with a colour key for the field value." loading="lazy">
         </figure>
         <div class="cap">
           <p>Each site carries a number φ<sub>x</sub> sitting in a double well, and the gradient term makes neighbours want to agree. m² sets how strongly, so it acts like temperature. Hot (m² = −2): small, uncorrelated patches. Cold (m² = −4.5): one sign wins. Critical (m²<sub>c</sub>): domains of every size. Colour shows φ at each site, from −2 (purple) through 0 (white) to +2 (green): the sign, not a temperature.</p>
           <p>Top left: make the wells infinitely deep and narrow (λ → ∞) and each site can only be +1 or −1: the Ising model. φ⁴ is a “soft” Ising model, with continuous values instead of spins, and the two are in the same universality class, which is why both have Δσ = 1/8.</p>
-          <p>Bottom left: the same picture for the whole lattice. −ln P(M), where P(M) is how often an L = 8 lattice has magnetization M, is a double well too. In the cold phase its barrier is about 9: the lattice sits at M ≈ 0 about e⁹ ≈ 8,000 times less often than in a well, a far higher wall than one site's hump. To get from +M to −M, Metropolis has to drag the whole lattice over that wall one site at a time, and in the cold phase the wall grows with L.</p>
+          <p>Bottom left: the same picture for the whole lattice. −ln P(<span class="fbar">φ</span>), where P(<span class="fbar">φ</span>) is how often an L = 8 lattice has average field <span class="fbar">φ</span> (φ averaged over every site), is a double well too. In the cold phase its barrier is about 9: the lattice sits at <span class="fbar">φ</span> ≈ 0 about e⁹ ≈ 8,000 times less often than in a well, a far higher wall than one site's hump. To get from +<span class="fbar">φ</span> to −<span class="fbar">φ</span>, Metropolis has to drag the whole lattice over that wall one site at a time, and in the cold phase the wall grows with L.</p>
         </div>
       </section>
 
@@ -267,7 +268,7 @@
           <img src="phi4/02.png" alt="Log-log plot of susceptibility against lattice size, with Metropolis points up to L = 32 and an empty axis out to L = 512." loading="lazy">
         </figure>
         <div class="cap">
-          <p>At the critical point the susceptibility χ = V⟨M²⟩ grows as L<sup>2−2Δσ</sup>, where Δσ, the scaling dimension of the field, is universal. For the 2D Ising class it is exactly 1/8: a straight line of slope 7/4 on log-log axes. Finite-size corrections fade slowly, so large L is needed, but plain Metropolis stops at L = 32. And m²<sub>c</sub> itself is not known at the start, so it has to be found along the way.</p>
+          <p>At the critical point the susceptibility χ = V⟨<span class="fbar">φ</span>²⟩ grows as L<sup>2−2Δσ</sup>, where Δσ, the scaling dimension of the field, is universal. For the 2D Ising class it is exactly 1/8: a straight line of slope 7/4 on log-log axes. Finite-size corrections fade slowly, so large L is needed, but plain Metropolis stops at L = 32. And m²<sub>c</sub> itself is not known at the start, so it has to be found along the way.</p>
         </div>
       </section>
 
@@ -304,10 +305,10 @@
         <p class="kicker"><span class="num"></span></p>
         <h3>Not just bigger steps: jumps that are learned</h3>
         <figure class="fig">
-          <img src="phi4/24.png" alt="Four traces of the magnetization M over 3000 steps at L = 8 near the critical point: Metropolis with ±1.5 steps switches sign slowly; Metropolis with ±4 steps switches even more slowly; random whole-lattice proposals are never accepted; the trained flow jumps between positive and negative M every few steps." loading="lazy">
+          <img src="phi4/24.png" alt="Four traces of the lattice-average field φ̄ over 3000 steps at L = 8 near the critical point: Metropolis with ±1.5 steps switches sign slowly; Metropolis with ±4 steps switches even more slowly; random whole-lattice proposals are never accepted; the trained flow jumps between positive and negative φ̄ every few steps." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Is the flow just Metropolis with bigger steps? No. At L = 8 near m²<sub>c</sub>, without the global flip, Metropolis with ±1.5 steps accepts 42% of moves, but M takes ~890 sweeps to forget its sign: the whole lattice has to climb over the barrier one site at a time. Wider ±4 steps are worse, since most land uphill and are rejected. Proposing whole random lattices (the flow before training) fails completely: none of 200,000 is accepted. The trained flow also proposes whole lattices, but learned ones that look like φ⁴ configurations: 45% are accepted, and M decorrelates in ~7 proposals, without the flow being told about the φ → −φ symmetry. The catch: one proposal costs more than a sweep, and training breaks down as L grows (<a class="ref" href="#s13">slide 6</a>).</p>
+          <p>Is the flow just Metropolis with bigger steps? No. At L = 8 near m²<sub>c</sub>, without the global flip, Metropolis with ±1.5 steps accepts 42% of moves, but <span class="fbar">φ</span> takes ~890 sweeps to forget its sign: the whole lattice has to climb over the barrier one site at a time. Wider ±4 steps are worse, since most land uphill and are rejected. Proposing whole random lattices (the flow before training) fails completely: none of 200,000 is accepted. The trained flow also proposes whole lattices, but learned ones that look like φ⁴ configurations: 45% are accepted, and <span class="fbar">φ</span> decorrelates in ~7 proposals, without the flow being told about the φ → −φ symmetry. The catch: one proposal costs more than a sweep, and training breaks down as L grows (<a class="ref" href="#s13">slide 6</a>).</p>
         </div>
       </section>
 
@@ -315,10 +316,10 @@
         <p class="kicker"><span class="num"></span></p>
         <h3>The limit: a hole at L = 16</h3>
         <figure class="fig">
-          <img src="phi4/13.png" alt="Histograms of magnetization from flow proposals against the target: at L = 8 they cover every M; at L = 16 there is a gap around M = 0." loading="lazy">
+          <img src="phi4/13.png" alt="Histograms of the average field φ̄ from flow proposals against the target: at L = 8 they cover every φ̄; at L = 16 there is a gap around φ̄ = 0." loading="lazy">
         </figure>
         <div class="cap">
-          <p>At the critical point, the L = 8 flow covers the whole distribution. At L = 16 none of 500,000 proposals had |M| &lt; 0.26, so U₄ came out at 0.624 against 0.593 (z = +4.5). The training loss only scores configurations the flow already produces, so nothing pushes it into a region it never visits. Training on exact samples closed the hole, but rare, heavily weighted proposals then stalled the chain, at ≥ 247× Metropolis's cost.</p>
+          <p>At the critical point, the L = 8 flow covers the whole distribution. At L = 16 none of 500,000 proposals had |<span class="fbar">φ</span>| &lt; 0.26, so U₄ came out at 0.624 against 0.593 (z = +4.5). The training loss only scores configurations the flow already produces, so nothing pushes it into a region it never visits. Training on exact samples closed the hole, but rare, heavily weighted proposals then stalled the chain, at ≥ 247× Metropolis's cost.</p>
         </div>
       </section>
 
@@ -328,10 +329,10 @@
         <p class="kicker"><span class="num"></span></p>
         <h3>Cluster updates: flip whole domains at once</h3>
         <figure class="fig">
-          <img src="phi4/15.gif" alt="Side-by-side animation from the same L = 128 starting field at equal CPU time: under Metropolis the domains stay frozen and |M| barely moves; under cluster updates the domains churn and |M| ranges widely." loading="lazy">
+          <img src="phi4/15.gif" alt="Side-by-side animation from the same L = 128 starting field at equal CPU time: under Metropolis the domains stay frozen and |φ̄| barely moves; under cluster updates the domains churn and |φ̄| ranges widely." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Bond equal-sign neighbours at random, with a probability set by the action, then flip each connected cluster with probability ½. This uses the φ → −φ symmetry, which a general theory may not have. Same L = 128 start, same CPU time (one cluster update costs about two sweeps): under Metropolis |M| barely moves, under clusters the domains churn. At L = 512 clusters are ~4,200× cheaper per independent sample.</p>
+          <p>Bond equal-sign neighbours at random, with a probability set by the action, then flip each connected cluster with probability ½. This uses the φ → −φ symmetry, which a general theory may not have. Same L = 128 start, same CPU time (one cluster update costs about two sweeps): under Metropolis |<span class="fbar">φ</span>| barely moves, under clusters the domains churn. At L = 512 clusters are ~4,200× cheaper per independent sample.</p>
         </div>
       </section>
 
@@ -369,7 +370,7 @@
           <img src="phi4/03.png" alt="Left: fluctuation peaks for L = 8 to 32 that shift with L. Right: Binder cumulant against m² for L = 8 to 512, all crossing at one point." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Left: each lattice size has its fluctuation peak at a different m², and the peak moves as L grows, so no single size pins down the critical point. Right: the Binder cumulant U₄ = 1 − ⟨M⁴⟩/3⟨M²⟩² does not depend on L at the critical point, so the curves for all sizes cross there, at m²<sub>c</sub> = −3.8234. At the largest pair, (256, 512), U₄ = 0.6115 ± 0.0009, against the Ising value 0.61069.</p>
+          <p>Left: each lattice size has its fluctuation peak at a different m², and the peak moves as L grows, so no single size pins down the critical point. Right: the Binder cumulant U₄ = 1 − ⟨<span class="fbar">φ</span>⁴⟩/3⟨<span class="fbar">φ</span>²⟩² does not depend on L at the critical point, so the curves for all sizes cross there, at m²<sub>c</sub> = −3.8234. At the largest pair, (256, 512), U₄ = 0.6115 ± 0.0009, against the Ising value 0.61069.</p>
         </div>
       </section>
 
@@ -415,10 +416,10 @@
         <p class="kicker"><span class="num"></span></p>
         <h3>Stuck in one well, and the global flip</h3>
         <figure class="fig">
-          <img src="phi4/06.png" alt="Magnetization history in the ordered phase: local updates stay at positive M; with a global flip the chain visits both signs." loading="lazy">
+          <img src="phi4/06.png" alt="History of the average field φ̄ in the ordered phase: local updates stay at positive φ̄; with a global flip the chain visits both signs." loading="lazy">
         </figure>
         <div class="cap">
-          <p>In the cold phase, moving the whole lattice from M &gt; 0 to M &lt; 0 one site at a time means climbing a barrier that grows with L, so local updates never do it. S is unchanged under φ → −φ, so a global flip is always allowed: M &gt; 0 goes from 100% of the time to 51%, and ⟨|M|⟩ is unchanged.</p>
+          <p>In the cold phase, moving the whole lattice from <span class="fbar">φ</span> &gt; 0 to <span class="fbar">φ</span> &lt; 0 one site at a time means climbing a barrier that grows with L, so local updates never do it. S is unchanged under φ → −φ, so a global flip is always allowed: <span class="fbar">φ</span> &gt; 0 goes from 100% of the time to 51%, and ⟨|<span class="fbar">φ</span>|⟩ is unchanged.</p>
         </div>
       </section>
 
@@ -426,7 +427,7 @@
         <p class="kicker"><span class="num"></span></p>
         <h3>Critical slowing down, measured</h3>
         <figure class="fig">
-          <img src="phi4/07.png" alt="Metropolis |M| time series at the critical point for L = 8 and L = 32; the larger lattice decorrelates far more slowly." loading="lazy">
+          <img src="phi4/07.png" alt="Metropolis |φ̄| time series at the critical point for L = 8 and L = 32; the larger lattice decorrelates far more slowly." loading="lazy">
         </figure>
         <div class="cap">
           <p>At m²<sub>c</sub> the chain forgets its past ever more slowly as L grows. The autocorrelation time is 47 sweeps at L = 8 and 715 sweeps at L = 32.</p>
@@ -437,7 +438,7 @@
         <p class="kicker"><span class="num"></span></p>
         <h3>Metropolis at the critical point: domains barely move</h3>
         <figure class="fig">
-          <img src="phi4/08.gif" alt="Animation of a 128 × 128 field at the critical point under Metropolis: small spots flicker while large domains stay frozen, and M barely changes." loading="lazy">
+          <img src="phi4/08.gif" alt="Animation of a 128 × 128 field at the critical point under Metropolis: small spots flicker while large domains stay frozen, and φ̄ barely changes." loading="lazy">
         </figure>
         <div class="cap">
           <p>An L = 128 field at m²<sub>c</sub> under Metropolis: small spots flicker, but the large domains barely move. Reshaping a domain one site at a time takes about L² sweeps (47 at L = 8, 715 at L = 32), so at L = 512 one independent sample would cost about 3 CPU-hours.</p>
@@ -492,10 +493,10 @@
         <p class="kicker"><span class="num"></span></p>
         <h3>Clusters vs Metropolis, in numbers</h3>
         <figure class="fig">
-          <img src="phi4/16.png" alt="|M| against CPU time at L = 32 for Metropolis and the cluster algorithm." loading="lazy">
+          <img src="phi4/16.png" alt="|φ̄| against CPU time at L = 32 for Metropolis and the cluster algorithm." loading="lazy">
         </figure>
         <div class="cap">
-          <p>|M| over 3 CPU-seconds at L = 32 on one core: 18 independent samples with Metropolis, 217 with clusters, 12× more.</p>
+          <p>|<span class="fbar">φ</span>| over 3 CPU-seconds at L = 32 on one core: 18 independent samples with Metropolis, 217 with clusters, 12× more.</p>
         </div>
       </section>
 
