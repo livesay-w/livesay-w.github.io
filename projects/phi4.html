@@ -90,6 +90,14 @@
     .toc span { color: var(--muted); font-variant-numeric: tabular-nums; display: inline-block; width: 3.6rem; }
     h2.small { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 2rem 0 0.75rem; }
 
+    /* Going in: what is known, unknown, and known only as a check */
+    .known { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem 1.25rem; margin: 0.5rem 0 0; }
+    .known > div { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1.25rem 0.75rem; }
+    .known h3 { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.6rem; }
+    .known ul { margin: 0; padding-left: 1.1rem; }
+    .known li { margin: 0 0 0.6rem; font-size: 0.98rem; }
+    .known-lead { max-width: 44rem; margin: 0 0 0.5rem; }
+
     /* Part dividers, and the light sub-headings inside Methods */
     .act { padding: 4rem 0 0.5rem; }
     .act p { margin: 0; color: var(--muted); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -196,6 +204,32 @@
         <p>Lattice units throughout, with λ = 1. Lowering m² plays the role of cooling: the field goes from disordered to ordered at m²<sub>c</sub> ≈ −3.823. In two dimensions this transition is in the Ising universality class, so Δσ has the exact value 1/8, and it serves as the check on the whole pipeline.</p>
         <p>The slides below are my talk, in three parts. <strong>Present ▶</strong> (top right) shows them full screen, one at a time. More figures are in <a href="#extras">Extra figures</a> at the bottom.</p>
       </div>
+      <h2 class="small">Going in: what we know and what we don't</h2>
+      <p class="known-lead">Every method on this page starts from the same single input, the action S. Metropolis evaluates changes in S, the flow is trained on S alone, and the cluster update uses a symmetry of S. Everything else has to be found.</p>
+      <div class="known">
+        <div>
+          <h3>Known</h3>
+          <ul>
+            <li><strong>The action S[φ]</strong>, so the relative probability e<sup>−S</sup> of any configuration we write down. Scoring a given lattice is instant.</li>
+            <li><strong>The settings we choose</strong>: lattice size L, λ = 1, and the m² of each run.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Unknown</h3>
+          <ul>
+            <li><strong>What a typical field looks like.</strong> Scoring a lattice is easy; finding the likely ones is not. An L = 512 lattice has 262,144 sites, so e<sup>−S</sup> lives in a 262,144-dimensional space, and its normalization Z = ∫ e<sup>−S</sup> dφ cannot be computed. Averages like ⟨M²⟩ need samples, which is what the methods produce.</li>
+            <li><strong>Where the critical point is.</strong> m²<sub>c</sub> is not given. The classical picture, with no fluctuations, puts the transition at m² = 0; fluctuations move it to about −3.82, and it has to be measured (<a class="ref" href="#s3">slide 8</a>).</li>
+            <li><strong>Δσ</strong>, as far as the simulation is concerned: nothing in the code is told its value.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Known from theory, used only as checks</h3>
+          <ul>
+            <li><strong>2D Ising universality</strong> predicts Δσ = 1/8 exactly, and U₄ = 0.61069 at the critical point. The simulation never uses them; matching them at the end tests the whole pipeline.</li>
+            <li><strong>Exact answers in simple cases</strong> (a 2 × 2 lattice, the free theory with λ = 0) check each piece of code on the way.</li>
+          </ul>
+        </div>
+      </div>
       <h2 class="small">Contents</h2>
       <ol class="toc">
         <li><span data-range="act1"></span><a href="#act1">Background: the problem</a></li>
@@ -214,10 +248,12 @@
         <p class="kicker"><span class="num"></span></p>
         <h3>m² is the temperature knob</h3>
         <figure class="fig">
-          <img src="phi4/01.png" alt="A double-well potential for one site, beside lattice snapshots of the hot, critical and cold phases, with a colour key for the field value." loading="lazy">
+          <img src="phi4/01.png" alt="Top left: the double-well potential of one site, beside its Ising limit, where the wells shrink to two spikes at plus and minus 1. Below it the whole-lattice analogue, minus the log of the probability of each magnetization M for L = 8, which in the cold phase has a barrier of about 9. Right: lattice snapshots of the hot, critical and cold phases, with a colour key for the field value." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Each site carries a number φ<sub>x</sub> sitting in a double well, and the gradient term makes neighbours want to agree. m² sets how strongly, so it acts like temperature. Hot (m² = −2): small, uncorrelated patches. Cold (m² = −4.5): one sign wins. Critical (m²<sub>c</sub>): domains of every size. Colour shows φ at each site, from −2 (blue) to +2 (red).</p>
+          <p>Each site carries a number φ<sub>x</sub> sitting in a double well, and the gradient term makes neighbours want to agree. m² sets how strongly, so it acts like temperature. Hot (m² = −2): small, uncorrelated patches. Cold (m² = −4.5): one sign wins. Critical (m²<sub>c</sub>): domains of every size. Colour shows φ at each site, from −2 (purple) through 0 (white) to +2 (green): the sign, not a temperature.</p>
+          <p>Top left: make the wells infinitely deep and narrow (λ → ∞) and each site can only be +1 or −1: the Ising model. φ⁴ is a “soft” Ising model, with continuous values instead of spins, and the two are in the same universality class, which is why both have Δσ = 1/8.</p>
+          <p>Bottom left: the same picture for the whole lattice. −ln P(M), where P(M) is how often an L = 8 lattice has magnetization M, is a double well too. In the cold phase its barrier is about 9: the lattice sits at M ≈ 0 about e⁹ ≈ 8,000 times less often than in a well, a far higher wall than one site's hump. To get from +M to −M, Metropolis has to drag the whole lattice over that wall one site at a time, and in the cold phase the wall grows with L.</p>
         </div>
       </section>
 
@@ -228,7 +264,7 @@
           <img src="phi4/02.png" alt="Log-log plot of susceptibility against lattice size, with Metropolis points up to L = 32 and an empty axis out to L = 512." loading="lazy">
         </figure>
         <div class="cap">
-          <p>At the critical point the susceptibility χ = V⟨M²⟩ grows as L<sup>2−2Δσ</sup>, where Δσ, the scaling dimension of the field, is universal. For the 2D Ising class it is exactly 1/8: a straight line of slope 7/4 on log-log axes. Finite-size corrections fade slowly, so large L is needed, but plain Metropolis stops at L = 32.</p>
+          <p>At the critical point the susceptibility χ = V⟨M²⟩ grows as L<sup>2−2Δσ</sup>, where Δσ, the scaling dimension of the field, is universal. For the 2D Ising class it is exactly 1/8: a straight line of slope 7/4 on log-log axes. Finite-size corrections fade slowly, so large L is needed, but plain Metropolis stops at L = 32. And m²<sub>c</sub> itself is not known at the start, so it has to be found along the way.</p>
         </div>
       </section>
 
