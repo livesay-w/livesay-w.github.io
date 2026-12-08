@@ -244,31 +244,20 @@
           <img src="phi4/05.gif" alt="Animation of a Metropolis walk over the exact probability density of a 2 × 2 lattice, beside a histogram of time spent that fills in the exact e^−S curve." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Metropolis proposes a small random change to one site's φ and accepts it with probability min(1, e<sup>−ΔS</sup>); one pass over every site is a sweep. The aim is not the minimum of S, but to visit each configuration in proportion to e<sup>−S</sup>. On a 2 × 2 lattice, where e<sup>−S</sup> is known exactly, the time spent at each value of φ fills in the exact curve.</p>
-        </div>
-      </section>
-
-      <section class="slide" id="s8">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>At the critical point it stalls</h3>
-        <figure class="fig">
-          <img src="phi4/08.gif" alt="Animation of a 128 × 128 field at the critical point under Metropolis: small spots flicker while large domains stay frozen, and M barely changes." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>An L = 128 field at m²<sub>c</sub> under Metropolis: small spots flicker, but the large domains barely move. Reshaping a domain one site at a time takes about L² sweeps (47 at L = 8, 715 at L = 32), so at L = 512 one independent sample would cost about 3 CPU-hours.</p>
+          <p>Metropolis proposes changing one site's φ by a random amount drawn uniformly from −1.5 to +1.5, and accepts the change with probability min(1, e<sup>−ΔS</sup>); one pass over every site is a sweep. The aim is not the minimum of S, but to visit each configuration in proportion to e<sup>−S</sup>. On a 2 × 2 lattice, where e<sup>−S</sup> is known exactly, the time spent at each value of φ fills in the exact curve.</p>
         </div>
       </section>
 
       <p class="sub">A normalizing flow: general, but limited in L</p>
 
-      <section class="slide" id="s10">
+      <section class="slide" id="s24">
         <p class="kicker"><span class="num"></span></p>
-        <h3>From noise to a field</h3>
+        <h3>Not just bigger steps: jumps that are learned</h3>
         <figure class="fig">
-          <img src="phi4/10.gif" alt="Animation of one sample of Gaussian noise passing through the 16 layers of the trained flow and becoming a φ⁴ field configuration." loading="lazy">
+          <img src="phi4/24.png" alt="Four traces of the magnetization M over 3000 steps at L = 8 near the critical point: Metropolis with ±1.5 steps switches sign slowly; Metropolis with ±4 steps switches even more slowly; random whole-lattice proposals are never accepted; the trained flow jumps between positive and negative M every few steps." loading="lazy">
         </figure>
         <div class="cap">
-          <p>A normalizing flow is an invertible map from Gaussian noise to field configurations, with an exactly known probability for each output. Mine stacks 16 checkerboard layers; each rescales and shifts half the sites using a small convolutional network that sees only the other half. It is trained on the action alone, and an accept/reject step on its proposals keeps the chain exact. Each accepted proposal is a whole new lattice: at L = 8, away from the critical point, that gave 1.5× more independent samples per second than Metropolis (flow on all cores, Metropolis on one).</p>
+          <p>Is the flow just Metropolis with bigger steps? No. At L = 8 near m²<sub>c</sub>, without the global flip, Metropolis with ±1.5 steps accepts 42% of moves, but M takes ~890 sweeps to forget its sign: the whole lattice has to climb over the barrier one site at a time. Wider ±4 steps are worse, since most land uphill and are rejected. Proposing whole random lattices (the flow before training) fails completely: none of 200,000 is accepted. The trained flow also proposes whole lattices, but learned ones that look like φ⁴ configurations: 45% are accepted, and M decorrelates in ~7 proposals, without the flow being told about the φ → −φ symmetry. The catch: one proposal costs more than a sweep, and training breaks down as L grows (<a class="ref" href="#s13">slide 6</a>).</p>
         </div>
       </section>
 
@@ -292,7 +281,7 @@
           <img src="phi4/15.gif" alt="Side-by-side animation from the same L = 128 starting field at equal CPU time: under Metropolis the domains stay frozen and |M| barely moves; under cluster updates the domains churn and |M| ranges widely." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Bond equal-sign neighbours at random, with a probability set by the action, then flip each connected cluster with probability ½. This uses the φ → −φ symmetry, which a general theory may not have. Same start as <a class="ref" href="#s8">slide 4</a>, same CPU time (one cluster update costs about two sweeps): under Metropolis |M| barely moves, under clusters the domains churn. At L = 512 clusters are ~4,200× cheaper per independent sample.</p>
+          <p>Bond equal-sign neighbours at random, with a probability set by the action, then flip each connected cluster with probability ½. This uses the φ → −φ symmetry, which a general theory may not have. Same L = 128 start, same CPU time (one cluster update costs about two sweeps): under Metropolis |M| barely moves, under clusters the domains churn. At L = 512 clusters are ~4,200× cheaper per independent sample.</p>
         </div>
       </section>
 
@@ -393,6 +382,17 @@
         </div>
       </section>
 
+      <section class="xfig" id="x8">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Metropolis at the critical point: domains barely move</h3>
+        <figure class="fig">
+          <img src="phi4/08.gif" alt="Animation of a 128 × 128 field at the critical point under Metropolis: small spots flicker while large domains stay frozen, and M barely changes." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>An L = 128 field at m²<sub>c</sub> under Metropolis: small spots flicker, but the large domains barely move. Reshaping a domain one site at a time takes about L² sweeps (47 at L = 8, 715 at L = 32), so at L = 512 one independent sample would cost about 3 CPU-hours.</p>
+        </div>
+      </section>
+
       <section class="xfig" id="x9">
         <p class="kicker"><span class="num"></span></p>
         <h3>The bill: Metropolis cost per independent sample</h3>
@@ -401,6 +401,17 @@
         </figure>
         <div class="cap">
           <p>Measured for L = 8 to 32, then extrapolated with τ ∝ L<sup>1.97</sup>. Each sweep also costs more as the lattice grows, so at L = 512 one independent sample would take about 3 CPU-hours.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x10">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>How a flow works: from noise to a field</h3>
+        <figure class="fig">
+          <img src="phi4/10.gif" alt="Animation of one sample of Gaussian noise passing through the 16 layers of the trained flow and becoming a φ⁴ field configuration." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>A normalizing flow is an invertible map from Gaussian noise to field configurations, with an exactly known probability for each output. Mine stacks 16 checkerboard layers; each rescales and shifts half the sites using a small convolutional network that sees only the other half. It is trained on the action alone, and an accept/reject step on its proposals keeps the chain exact. Each accepted proposal is a whole new lattice: at L = 8, away from the critical point, that gave 1.5× more independent samples per second than Metropolis (flow on all cores, Metropolis on one).</p>
         </div>
       </section>
 
