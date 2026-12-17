@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folding lattice proteins · William Livesay</title>
+  <meta name="description" content="Finding ground states of the 2D HP lattice protein model with Metropolis, simulated annealing and a genetic algorithm, each checked against exact enumeration.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #EDF0F3;
+      --ink: #1B2330;
+      --muted: #5A6577;
+      --rule: #C9D0D9;
+      --card: #FFFFFF;
+      --link: #8A5A12;
+      --serif: "Spectral", Georgia, "Times New Roman", serif;
+      --sans: "Work Sans", "Segoe UI", system-ui, sans-serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #141A22;
+        --ink: #E4E9EF;
+        --muted: #9AA6B6;
+        --rule: #2C3644;
+        --card: #1C2430;
+        --link: #E0B062;
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+    }
+    a { color: var(--link); text-underline-offset: 0.18em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+    sub, sup { font-size: 0.72em; line-height: 0; }
+
+    .wrap { max-width: 76rem; margin: 0 auto; padding: 0 1.5rem; }
+    .prose { max-width: 44rem; }
+
+    /* Top bar: back link, part links, present button */
+    .bar {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.9rem; font-weight: 500;
+    }
+    .bar .wrap { display: flex; align-items: center; gap: 1.25rem; height: 3rem; }
+    .bar nav { display: flex; gap: 1rem; overflow-x: auto; flex: 1; min-width: 0; white-space: nowrap; scrollbar-width: none; }
+    .bar nav a { color: var(--muted); text-decoration: none; }
+    .bar nav a:hover, .bar nav a.on { color: var(--ink); }
+    button.present {
+      margin-left: auto;
+      font: inherit; font-weight: 600; cursor: pointer;
+      color: var(--paper); background: var(--ink);
+      border: 0; border-radius: 3px; padding: 0.35rem 0.8rem;
+    }
+
+    /* Title block */
+    header.title { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--rule); }
+    .eyebrow { color: var(--muted); font-size: 0.9rem; font-weight: 500; margin: 0 0 0.75rem; }
+    h1 {
+      font-family: var(--serif); font-weight: 600;
+      font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -0.015em;
+      margin: 0 0 1.25rem;
+    }
+    .lede { font-family: var(--serif); font-size: 1.25rem; line-height: 1.6; margin: 0 0 1.75rem; }
+    .result {
+      border-left: 3px solid var(--link); padding: 0.4rem 0 0.4rem 1.25rem; margin: 0 0 2rem;
+    }
+    .result .num { display: block; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; white-space: nowrap; }
+    .result .what { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }
+    .result .what + .num { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+    .eq { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 0 0.25em;
+          font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", var(--serif); font-size: 1.85rem;
+          line-height: 1.25; margin: 1.75rem 0 2rem; }
+    .eq .t { display: inline-flex; flex-direction: column; align-items: center; }
+    .eq .m { white-space: nowrap; }
+    .eq sub { font-size: 0.6em; }
+    .eq small { font-family: var(--sans); font-size: 0.85rem; line-height: 1.3; color: var(--muted); margin-top: 0.45rem;
+                max-width: 14rem; text-align: center; }
+    @media (max-width: 640px) { .eq { font-size: 1.45rem; } }
+    .toc { margin: 0; padding: 0; list-style: none; }
+    .toc li { margin: 0 0 0.35rem; }
+    .toc span { color: var(--muted); font-variant-numeric: tabular-nums; display: inline-block; width: 3.6rem; }
+    h2.small { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 2rem 0 0.75rem; }
+
+    /* Going in: what is known, unknown, and known only as a check */
+    .known { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem 1.25rem; margin: 0.5rem 0 0; }
+    .known > div { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1.25rem 0.75rem; }
+    .known h3 { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.6rem; }
+    .known ul { margin: 0; padding-left: 1.1rem; }
+    .known li { margin: 0 0 0.6rem; font-size: 0.98rem; }
+    .fbar { text-decoration: overline; text-decoration-thickness: 0.07em; }  /* phi-bar: lattice-average field */
+    .known-lead { max-width: 44rem; margin: 0 0 0.5rem; }
+
+    /* Part dividers, and the light sub-headings inside Methods */
+    .act { padding: 4rem 0 0.5rem; }
+    .act p { margin: 0; color: var(--muted); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .act h2 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 2rem; margin: 0.1rem 0 0; }
+    .sub { margin: 2.5rem 0 0; padding-left: 0.9rem; border-left: 3px solid var(--rule); color: var(--muted); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em; }
+
+    /* Results: this work against the known values */
+    .compare { border-collapse: collapse; margin: 1.5rem 0 0; font-variant-numeric: tabular-nums; width: 100%; }
+    .compare th, .compare td { text-align: left; padding: 0.5rem 1.25rem 0.5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    .compare thead th { color: var(--muted); font-weight: 500; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .compare td.v { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; white-space: nowrap; }
+    .compare tbody th { font-weight: 400; }
+    .note { color: var(--muted); font-size: 0.95rem; margin: 0.75rem 0 0; }
+    .prose.intro { max-width: 58rem; }
+
+    /* One slide = at most one screen: heading, one figure, short caption */
+    .slide {
+      min-height: calc(100svh - 3rem);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 2rem 0;
+      scroll-margin-top: 3rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .slide:last-of-type { border-bottom: 0; }
+    .kicker { margin: 0 0 0.2rem; color: var(--muted); font-size: 0.85rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .slide h3 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; line-height: 1.2; margin: 0 0 1rem; }
+    .fig {
+      position: relative; margin: 0 auto;
+      width: min(100%, calc((100svh - 17rem) * 16 / 9));
+      min-width: min(100%, 22rem);
+      aspect-ratio: 16 / 9;
+      background: var(--card); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden;
+    }
+    .fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+    .cap { max-width: 50rem; margin: 1rem auto 0; width: min(100%, calc((100svh - 17rem) * 16 / 9)); }
+    .cap p { margin: 0 0 0.5rem; }
+
+    /* Closing notes */
+    section.end { padding: 4rem 0 2rem; border-top: 1px solid var(--rule); }
+    section.end h2 { font-family: var(--serif); font-weight: 600; font-size: 1.8rem; margin: 0 0 1rem; }
+    section.end li { margin: 0 0 0.6rem; }
+
+    /* Extra figures: a drop-down below the talk, not numbered with the slides and not shown in present mode */
+    details.extras { border-top: 1px solid var(--rule); padding: 2rem 0; scroll-margin-top: 3rem; }
+    details.extras > summary { cursor: pointer; font-family: var(--serif); font-size: 1.8rem; font-weight: 600; }
+    details.extras > summary .hint { font-family: var(--sans); font-size: 0.95rem; font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
+    .xfig { padding: 2.25rem 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 3rem; }
+    .xfig:last-child { border-bottom: 0; }
+    .xfig h3 { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; line-height: 1.2; margin: 0 0 0.8rem; }
+    .xfig .fig, .xfig .cap { width: min(100%, 56rem); }
+    footer { border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: 0.9rem; }
+
+    /* Present mode: full screen, one figure per screen, nothing else */
+    .counter { display: none; }
+    html.present { scroll-snap-type: y mandatory; scroll-behavior: auto; background: #fff; }
+    html.present body { background: #fff; }
+    html.present .bar, html.present header.title, html.present .act, html.present .sub, html.present .intro,
+    html.present section.end, html.present details.extras, html.present footer,
+    html.present .kicker, html.present .slide h3, html.present .cap { display: none; }
+    html.present .wrap { max-width: none; padding: 0; }
+    html.present .slide { height: 100vh; min-height: 0; padding: 0; border: 0; scroll-snap-align: start; scroll-snap-stop: always; align-items: center; }
+    html.present .fig { width: min(100vw, calc(100vh * 16 / 9)); min-width: 0; border: 0; border-radius: 0; }
+    html.present .counter {
+      display: block; position: fixed; right: 1rem; bottom: 0.6rem; z-index: 20;
+      color: #9a9893; font-size: 0.8rem; font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 44rem) {
+      .slide { min-height: 0; padding: 2.5rem 0; }
+      .fig, .cap, .xfig .fig, .xfig .cap { width: 100%; }
+      .result .num { font-size: 1.3rem; white-space: normal; }
+      .compare td.v { white-space: normal; }
+      .bar nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="wrap">
+      <a href="../index.html">← Projects</a>
+      <nav aria-label="Parts">
+        <a href="#act1">1 · Background</a>
+        <a href="#act2">2 · Methods</a>
+        <a href="#act3">3 · Results</a>
+        <a href="#extras">Extras</a>
+      </nav>
+      <button class="present" type="button" title="Full screen, one figure per screen. Arrow keys or space to move, Esc to leave.">Present ▶</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <header class="title">
+      <p class="eyebrow">Computational Physics (PHYS 7321) · Portfolio project 2 of 3</p>
+      <h1>Folding lattice proteins</h1>
+      <div class="prose">
+        <p class="lede">A protein folds so that its oily (hydrophobic) amino acids end up buried in a compact core, away from water. The HP model keeps only that idea: a chain of H and P beads on a square grid, with an energy reward for every pair of H beads that touch. Finding the lowest-energy fold is still NP-hard, because the number of folds grows exponentially with chain length. That makes it a clean test bed for stochastic optimizers. I built a ladder of them, Metropolis at a fixed temperature, simulated annealing and a genetic algorithm, checked each one against something it could not fake, and asked which one actually finds the ground state, and why.</p>
+        <div class="result">
+          <span class="num">E = −14 reached blind, in 8 of 48 runs</span>
+          <span class="what">Simulated annealing folds the 36-bead benchmark into its published ground state (Unger &amp; Moult 1993) without ever being shown the answer. Ten independent runs find it at least once with probability ≈ 84%.</span>
+          <span class="num">Crossover: 9 of 48 with crowding, 0 of 48 without</span>
+          <span class="what">A genetic algorithm with naive crossover did worse than no crossover, because its population collapsed onto a few folds. One change, deterministic crowding, made crossover pay off on the hardest chain.</span>
+        </div>
+        <p>A fold of N beads is a self-avoiding walk on the square lattice. Its energy counts H⁠–⁠H contacts:</p>
+        <div class="eq" role="math" aria-label="E equals minus the sum over pairs i less than j minus 1 of: h i times h j times the indicator that beads i and j are lattice neighbours">
+          <span class="t"><span class="m">E = −</span></span>
+          <span class="t"><span class="m">Σ<sub>i &lt; j−1</sub></span><small>pairs not bonded to each other</small></span>
+          <span class="t"><span class="m">h<sub>i</sub> h<sub>j</sub></span><small>1 if both are H</small></span>
+          <span class="t"><span class="m">Δ(r<sub>i</sub>, r<sub>j</sub>)</span><small>1 if on neighbouring sites</small></span>
+        </div>
+        <p>Energies are in units of the contact energy and temperatures have k<sub>B</sub> = 1, so a fold with 9 H⁠–⁠H contacts has E = −9. Chains up to N = 15 can be solved exactly by listing every fold; the longer ones (N = 20, 24, 36) are standard benchmarks with published ground-state energies.</p>
+        <p>The slides below are my talk, in three parts. <strong>Present ▶</strong> (top right) shows them full screen, one at a time. The full research figures are in <a href="#extras">Extra figures</a> at the bottom.</p>
+      </div>
+      <h2 class="small">Going in: what we know and what we don't</h2>
+      <p class="known-lead">Every search on this page starts from the same input: the sequence of H and P, and the energy function above. Everything else has to be found.</p>
+      <div class="known">
+        <div>
+          <h3>Known</h3>
+          <ul>
+            <li><strong>The energy of any fold we write down.</strong> Scoring a fold takes microseconds.</li>
+            <li><strong>The settings we choose</strong>: the move set, the temperature or cooling schedule, and the number of steps each run gets.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Unknown</h3>
+          <ul>
+            <li><strong>The ground-state fold.</strong> There are about 2.64<sup>N</sup> folds, so 2 × 10<sup>15</sup> at N = 36: listing them all would take centuries (<a class="ref" href="#s1">slide 1</a>).</li>
+            <li><strong>Its energy</strong>, as far as the search is concerned. The annealing and genetic algorithm runs never see E<sub>min</sub>; they return the lowest fold they found.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Known, used only as checks</h3>
+          <ul>
+            <li><strong>Exact answers for short chains.</strong> For N ≤ 15 every fold is enumerated, so the ground state and the exact Boltzmann distribution at any temperature are known.</li>
+            <li><strong>Published ground-state energies</strong> for the N = 20, 24 and 36 benchmarks, used only to score runs afterwards. The one exception, a fixed temperature tuned by looking at the answer, is labelled wherever it appears.</li>
+          </ul>
+        </div>
+      </div>
+      <h2 class="small">Contents</h2>
+      <ol class="toc">
+        <li><span data-range="act1"></span><a href="#act1">Background: the model and why it is hard</a></li>
+        <li><span data-range="act2"></span><a href="#act2">Methods: Metropolis, annealing, a genetic algorithm</a></li>
+        <li><span data-range="act3"></span><a href="#act3">Results: which method finds the ground state</a></li>
+        <li><span></span><a href="#extras">Extra figures</a></li>
+      </ol>
+    </header>
+
+    <main>
+
+      <!-- ============ PART 1: BACKGROUND ============ -->
+      <header class="act" id="act1"><p>Part 1</p><h2>Background: the model and why it is hard</h2></header>
+
+      <section class="slide" id="s1">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>A protein as beads on a grid</h3>
+        <figure class="fig">
+          <img src="hp/01.png" alt="Left: one fold of the 10-bead chain HHPPHPPHPH on a square lattice, with H beads orange, P beads blue and four dashed H⁠–⁠H contacts, so E = −4. Right: number of legal folds against chain length on a log scale, exact counts up to N = 15 on a line growing as 2.64 to the N, reaching about 2 × 10^15 at N = 36." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Each amino acid becomes one bead, H (hydrophobic, orange) or P (polar, blue). A fold is a walk on the grid that never visits a site twice, written as a string of moves (up, down, left, right). Every pair of H beads that touch without being bonded (dashed) lowers the energy by 1, a caricature of the hydrophobic effect. The fold on the left has 4 contacts, E = −4.</p>
+          <p>Right: the number of folds grows as about 2.64<sup>N</sup>. The 10-bead chain has 16,268 folds, which my code lists in a hundredth of a second. The 36-bead benchmark has about 2 × 10<sup>15</sup>, roughly 700 years at 10<sup>5</sup> folds per second. The exact counts for N ≤ 15 match the known self-avoiding-walk counts (OEIS A001411), the first check on the code.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="s2">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>The exact answer for a small chain, and a trap</h3>
+        <figure class="fig">
+          <img src="hp/02.png" alt="Left: histogram of all 4,067 folds of HHPPHPPHPH by energy on a log scale: 2 at E = −4, 20 at −3, 150 at −2, 1,026 at −1 and 2,869 at 0. Right: a ground-state fold with E = −4, and a trap fold with E = −3." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Listing every fold of the 10-bead chain (with the first step fixed, since rotations are copies) gives 4,067 folds, and only 2 have the lowest energy, E = −4. Most folds are open chains with no contacts at all.</p>
+          <p>The searches below change a fold one move at a time: rotate an end, flip a corner, swing a two-bead crankshaft, or pivot the rest of the chain about one bead. With those moves, some folds are traps (bottom right). From this E = −3 fold, every legal move either raises the energy or goes to the one other E = −3 fold it connects to, and the same holds from there. A search that only accepts moves that keep or lower E is stuck there forever. This chain has 14 such traps. Getting out means going uphill first, and that is what temperature is for.</p>
+        </div>
+      </section>
+
+      <!-- ============ PART 2: METHODS ============ -->
+      <header class="act" id="act2"><p>Part 2</p><h2>Methods: Metropolis, annealing, a genetic algorithm</h2></header>
+
+      <p class="sub">Metropolis at a fixed temperature</p>
+
+      <section class="slide" id="s3">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Metropolis: time spent ∝ e<sup>−E/T</sup></h3>
+        <figure class="fig">
+          <img src="hp/03.png" alt="Fraction of time at each energy for the 10-bead chain from Metropolis (diamonds with error bars) on top of the exact Boltzmann distribution (bars). At T = 1.0 most time is at E = 0 and −1; at T = 0.35 more than half the time is at E = −4. The points match the bars." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Metropolis proposes a random move and accepts it with probability min(1, e<sup>−ΔE/T</sup>): downhill always, uphill sometimes. Over a long run it spends time in each fold in proportion to its Boltzmann weight e<sup>−E/T</sup>. For the 10-bead chain the exact distribution follows from the list of all 4,067 folds, so the sampler can be checked: at every temperature tested, every energy level agrees within 4σ (error bars: 1σ from block averages). Hot (T = 1), the chain is mostly open. Cold (T = 0.35), it spends more than half its time in the ground state.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="s4">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>No single temperature both finds and keeps the ground state</h3>
+        <figure class="fig">
+          <img src="hp/04.png" alt="Steps against fixed temperature for the 20-bead benchmark on a log scale. Blue: steps to first find the ground state, lowest around T = 0.5 at about 55,000 and hitting the 200,000-step limit at T = 0.25 and T ≥ 1. Orange: steps to lose it when started there, falling from about 6,000 at T = 0.25 to under 20 at T ≥ 1." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>The 20-bead benchmark, whose published ground state is E = −9. Blue: steps from a straight chain until a run first reaches E = −9. Orange: steps from a ground state until a run leaves it. Too cold (T = 0.25) and the search gets stuck in traps before finding it; T ≥ 1 and it practically never gets there. The fastest finder, T ≈ 0.5, holds the ground state for only ~100 steps once it gets there.</p>
+          <p>A run at fixed T finds the ground state and then loses it again. To <em>end</em> in the ground state, a search should start hot, to explore, and finish cold, to stay: simulated annealing.</p>
+        </div>
+      </section>
+
+      <p class="sub">Simulated annealing</p>
+
+      <section class="slide" id="s5">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Annealing folds the 36-bead chain into its ground state</h3>
+        <figure class="fig">
+          <img src="hp/05.gif" alt="Animation of one annealing run on the 36-bead benchmark: the chain starts straight, collapses into a compact shape with an H core, and reaches E = −14. Beside it, energy and temperature against step: T falls in stages from 0.42 to 0.22, then drops to 0 for the last 5%." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Metropolis with a temperature that falls during the run. Every setting comes from a rule, not from the answer. The starting temperature is where 80% of legal moves are accepted (0.42 for this chain). The final one, 1/ln 100 ≈ 0.22, is where breaking a single contact is accepted 1% of the time. In between, T drops by a factor of 0.95 per stage, and the last 5% of the steps run at T = 0 to settle into the nearest minimum. The run returns the lowest fold it saw.</p>
+          <p>This run, one of 48 with 500,000 steps each, reaches E = −14, the published ground-state energy, without being told it. The chain collapses in the first few thousand steps; most of the run is spent rearranging the compact fold.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="s6">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Is annealing faster than the best fixed T? No: the first answer was selection bias</h3>
+        <figure class="fig">
+          <img src="hp/06.png" alt="Median steps to first reach the ground state of the 20-bead chain, with 95% intervals, from 96 fresh runs per setting: fixed T = 0.35, 0.5 and 0.7 at 98k, 55k and 120k; annealing schedules at 85k, 76k and 85k. A hollow point at 41k marks the first scan's best schedule." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Steps to first reach E = −9 on the 20-bead chain, with annealing restarted from hot each time a short anneal (3,000 to 30,000 steps) ends. A first scan of 10 schedules found one that beat the best fixed temperature: a median of 41k steps (hollow point) against about 55k. But it was the best of 10, picked after seeing the results. Run again with 96 fresh random seeds, decided in advance, the same schedule needs 85k: annealing is <strong>1.55× slower</strong> than fixed T = 0.5 (95% CI 1.08–2.42).</p>
+          <p>On a chain this short, annealing's edge is not speed to the first hit. It is where the run ends up (<a class="ref" href="#s7">slide 8</a>). And T = 0.5 itself was chosen by checking which temperature found the known answer fastest, which a real search could not do.</p>
+        </div>
+      </section>
+
+      <p class="sub">A genetic algorithm</p>
+
+      <section class="slide" id="s8">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>A genetic algorithm: 50 folds that trade pieces</h3>
+        <figure class="fig">
+          <img src="hp/08.png" alt="Three N = 20 folds: parent A with E = −8, its first 9 bonds highlighted green; donor D with E = −8, its last bonds highlighted purple; and the child, A's head joined to D's tail rotated about the cut bead, with E = −9." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Keep a population of 50 folds, each making Metropolis moves under the same cooling schedule as annealing. One proposal in five is a crossover instead (after Unger &amp; Moult 1993): fold A keeps its first i bonds (green) and takes the rest from a donor D (purple), the better of two folds drawn at random. The donor's tail is rotated or mirrored by one of the 8 lattice symmetries so that it attaches at the cut (square). The child is accepted or rejected by the Metropolis rule and replaces A.</p>
+          <p>The hope is that good partial folds from different members combine, as here, where two E = −8 folds make an E = −9 child. Every method gets the same budget: 50 folds × 10,000 generations = 500,000 proposals, the same as one long anneal.</p>
+        </div>
+      </section>
+
+      <!-- ============ PART 3: RESULTS ============ -->
+      <header class="act" id="act3"><p>Part 3</p><h2>Results: which method finds the ground state</h2></header>
+
+      <div class="prose intro">
+        <table class="compare">
+          <thead><tr><th scope="col">Chain (published E<sub>min</sub>)</th><th scope="col">Annealing</th><th scope="col">Quench (T = 0)</th><th scope="col">Fixed T = 0.5*</th><th scope="col">GA, naive</th><th scope="col">GA + crowding</th><th scope="col">No crossover</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">N = 20 (−9)</th><td class="v">34</td><td class="v">36</td><td class="v">46</td><td class="v">11</td><td class="v">47</td><td class="v">42</td></tr>
+            <tr><th scope="row">N = 24 (−9)</th><td class="v">48</td><td class="v">44</td><td class="v">47</td><td class="v">22</td><td class="v">48</td><td class="v">48</td></tr>
+            <tr><th scope="row">N = 36 (−14)</th><td class="v">8</td><td class="v">3</td><td class="v">13</td><td class="v">0</td><td class="v">9</td><td class="v">0</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Runs out of 48 whose lowest fold reached the published ground-state energy, with the same step budget for every method (200,000 steps at N = 20, 500,000 at N = 24 and 36). Every comparison was written down before its runs, and each used fresh random seeds. *T = 0.5 was picked by checking which temperature found the known answer fastest, so it is not a blind method. The quench restarts from a straight chain at T = 0 each time it stalls. "No crossover" is the genetic algorithm with crossover switched off: 50 independent short anneals.</p>
+      </div>
+
+      <section class="slide" id="s7">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Blind annealing reaches the ground state, and stays there</h3>
+        <figure class="fig">
+          <img src="hp/07.png" alt="Left: fraction of 48 runs whose best fold reached the ground state for N = 20, 24 and 36, for annealing (34, 48, 8), quench (36, 44, 3) and hand-tuned fixed T = 0.5 (46, 47, 13), with 95% intervals. Right: fraction that end in the ground state, annealing (15, 23, 7) against fixed T (3, 0, 0)." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Left: annealing reaches the 36-bead ground state in 8 of 48 runs, so ten independent runs succeed at least once with probability 1 − (40/48)<sup>10</sup> ≈ 84%. The restarted quench is not significantly different on any chain, though annealing's margin grows with length. The hand-tuned fixed T does somewhat better (13 of 48), but only because its temperature was picked using the answer.</p>
+          <p>Right: whether the run is still in the ground state when it stops. Annealing ends there in 15, 23 and 7 runs; fixed T almost never (3, 0, 0), because at T = 0.5 the ground state survives only ~100 steps (<a class="ref" href="#s4">slide 4</a>). That is the trade-off annealing was built to resolve. Bars: 95% Wilson intervals, whose coverage I computed exactly for n = 48.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="s9">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Naive crossover collapses the population; crowding fixes it</h3>
+        <figure class="fig">
+          <img src="hp/09.png" alt="Left: number of distinct folds among the 50, by H⁠–⁠H contact map, against generation for one N = 36 run each. No crossover stays near 50; naive crossover collapses to 3–5 within about 500 generations; crowding stays above 40 for 3,000 generations and decays slowly to about 17. Right: runs reaching E = −14 out of 48: annealing 8, no crossover 0, naive GA 0, GA with crowding 9." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Left: how many genuinely different folds the population holds, counted by contact map (which H pairs touch, so a wiggle of a P bead does not count as new). With naive crossover the child always replaces A, so copies of one good tail spread through the population, and within ~500 generations the 50 folds are 3–5 variations of the same core. The search stops exploring, and finds E = −14 in 0 of 48 runs, no better than no crossover at all, and with worse energies.</p>
+          <p>Deterministic crowding (Mahfoud 1992) changes one rule: the child competes with whichever parent it resembles more, A or D. A good fold can then only replace folds like itself, not take over the population. Diversity decays slowly, and crossover pays off: 9 of 48 against 0 of 48 without it, on a par with one long anneal (8 of 48).</p>
+        </div>
+      </section>
+
+      <section class="slide" id="s10">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>The folds blind annealing found</h3>
+        <figure class="fig">
+          <img src="hp/10.png" alt="The lowest folds annealing returned for the three benchmarks: N = 20 with E = −9, N = 24 with E = −9 and N = 36 with E = −14, each matching the published ground-state energy. H beads cluster in a compact core with P beads on the outside." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>The lowest folds annealing returned for the three benchmarks, each matching the published ground-state energy. The H beads pack into a compact core and the P beads line the outside, the hydrophobic-core picture the model was built to capture. Ground states are usually not unique, so these may differ from the published folds while having the same energy.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <section class="end prose" id="takeaways">
+      <h2>Takeaways</h2>
+      <ul>
+        <li><strong>Annealing works as a blind solver.</strong> With every setting fixed by a rule rather than by the answer, it reached the published E = −14 ground state of the 36-bead benchmark in 8 of 48 runs, and it ends in the ground state far more often than any fixed temperature.</li>
+        <li><strong>It is not magic.</strong> On these short chains it was not faster than a well-chosen fixed temperature, and not significantly better than restarted quenches. An early result saying it was faster turned out to be selection bias, caught by re-running the winning schedule with fresh seeds.</li>
+        <li><strong>A good idea can backfire.</strong> Naive crossover destroyed the population's diversity and made the genetic algorithm worse than no crossover. One change, crowding, turned it into a win on the hardest chain.</li>
+        <li><strong>Every step had a check that could fail.</strong> Exact fold counts and exact Boltzmann distributions for short chains, a move set tested for symmetric proposals and for reaching every fold, stored runs replayed bit for bit, and the coverage of the confidence intervals computed exactly.</li>
+        <li><strong>Limitations.</strong> Three short benchmarks with 48 runs each, so the N = 36 counts (8–13) are small and differences are significant only where stated. My move set is simpler than the "pull moves" used in the HP literature, which is likely why N = 36 is hard for every method here.</li>
+      </ul>
+      <p><a href="https://github.com/livesay-w/COMP2026/tree/main/agentic/08_Optimization">Code, results and full write-up on GitHub</a></p>
+    </section>
+
+    <details class="extras" id="extras">
+      <summary>Extra figures<span class="hint"><span class="xcount"></span> more, not part of the talk: the full research figures, step by step</span></summary>
+
+      <section class="xfig" id="x1">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Random folds almost never hit the ground state</h3>
+        <figure class="fig" style="aspect-ratio: 1430 / 910">
+          <img src="hp/11.png" alt="Histogram of the energies of 2,000 random legal folds of HHPPHPPHPH: 69.7% at E = 0, 25.7% at −1, 4.0% at −2, 0.7% at −3 and none at −4, with eight example folds below." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>2,000 random legal folds of the 10-bead chain: none reaches E = −4, since only 2 of its 4,067 folds do. Random guessing gets exponentially worse as the chain grows, which is why the search has to be guided by the energy.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x2">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>The move set, checked before it is used</h3>
+        <figure class="fig" style="aspect-ratio: 1690 / 520">
+          <img src="hp/12.png" alt="Left: distinct folds visited against walk step, reaching all 4,067 with and without pivot moves. Middle: an unbiased walk's energy distribution matching the exact fraction of folds at each energy. Right: number of trapping plateaus by energy, 7, 6 and 1 with pivot moves against 16, 22 and 2 with local moves only." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Left: a walk that accepts every legal move visits all 4,067 folds of the 10-bead chain, so the moves can reach every fold. Middle: that walk visits folds uniformly, which holds only if every move is as likely as its reverse, the condition Metropolis needs to sample e<sup>−E/T</sup>. Right: traps at T = 0 (<a class="ref" href="#s2">slide 2</a>). Pivot moves remove more than half of them, but not all.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x3">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Metropolis at fixed T, in full</h3>
+        <figure class="fig" style="aspect-ratio: 2080 / 1092">
+          <img src="hp/13.png" alt="Top: Metropolis energy histograms against exact Boltzmann for the 10-bead chain at T = 0.35, 0.5, 1.0 and 2.0, with acceptance rates of 6% to 37%, and average energy against T on the exact curve. Bottom: steps to find and to lose the ground state against T for the 10-bead and 20-bead chains." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Top: energy histograms against the exact Boltzmann distribution at four temperatures, and the average energy against the exact ⟨E⟩(T). Bottom: steps to find and to lose the ground state for the 10-bead chain (every temperature finds it within a few thousand steps) and the 20-bead chain (<a class="ref" href="#s4">slide 4</a>). The check on the losing side: from a ground state, the escape rate in the first step matches the exact value computed from that fold's moves.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x4">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Annealing vs fixed T: the full study</h3>
+        <figure class="fig" style="aspect-ratio: 2210 / 1300">
+          <img src="hp/14.png" alt="Six panels. Top: the 10-bead chain's final energies after slow and fast cooling against the exact Boltzmann distribution at T = 0.5; one annealing run on the 20-bead chain reaching E = −9; the fold it found. Bottom: steps to the ground state against fixed T for N = 10 and 20, and against annealing schedule length." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Top left, the check on annealing: cooled from T = 2 to 0.5 over 20,000 steps, 400 runs end in the exact Boltzmann distribution at T = 0.5; cooled over 200 steps, they freeze at high energy. Top middle and right: one 20-bead run that reached E = −9, and the fold. Bottom: steps to the ground state at fixed T and with annealing, for N = 10 and 20, and against the length of each anneal for two starting temperatures. The middle panel is where the first, biased result came from (<a class="ref" href="#s6">slide 6</a>).</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x5">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>The confirmation run that reversed the result</h3>
+        <figure class="fig" style="aspect-ratio: 1820 / 715">
+          <img src="hp/15.png" alt="Left: steps to find the ground state of the 20-bead chain for 96 fresh searches per setting, one dot each, with median and 95% bootstrap interval. Right: bootstrap distribution of the ratio of median steps, annealing over fixed T = 0.5, with 95% interval 1.08 to 2.42." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Each dot is one of 96 new searches on the 20-bead chain (hollow: hit the 200,000-step limit). Right: the comparison fixed in advance, the ratio of median steps for the scan's best schedule against fixed T = 0.5. Its 95% bootstrap interval, 1.08–2.42, excludes 1: annealing is slower.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x6">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Blind annealing vs quench vs fixed T, in full</h3>
+        <figure class="fig" style="aspect-ratio: 2210 / 1300">
+          <img src="hp/16.png" alt="Top: lowest energy returned by each of 48 runs for annealing, quench and fixed T = 0.5, for N = 20, 24 and 36. Bottom left: success rate against chain length. Bottom middle: energy and temperature during the N = 36 run from the movie. Bottom right: the E = −14 fold it returned." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Top: the lowest energy each of the 48 runs returned, for each method and chain (shaded: the published ground-state energy). Bottom left: success rate against N, for the best fold seen (solid) and the fold the run ends in (dashed). Bottom middle and right: the energy trace and the final fold of the run in the movie (<a class="ref" href="#s5">slide 5</a>). Before these runs, the solver was checked to stay in equilibrium down to T = 0.35 at the real budget.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x7">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>The naive genetic algorithm, in full</h3>
+        <figure class="fig" style="aspect-ratio: 1690 / 1300">
+          <img src="hp/17.png" alt="Top left: success rate against chain length for the GA, no crossover and one long anneal. Top right: lowest energies for N = 36, the GA spread from −13 to −8. Bottom left: median and lowest energy of the 50 folds against generation for one run. Bottom right: distinct folds stay near 40 to 50 while distinct contact maps fall to 3 to 5." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>The GA loses to no crossover on every chain (top left), and at N = 36 most of its runs stall between −12 and −10 (top right). In one run (bottom left) its energies drop fast, then stay at −11 for the last 9,700 generations. Bottom right shows why: counted as raw move strings, the 50 folds still look different (pale), but by contact map they are 3–5 variants of the same core. As a check, the GA with one member and crossover switched off replays step 7's annealing runs exactly.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x8">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Crowding, in full</h3>
+        <figure class="fig" style="aspect-ratio: 1690 / 1300">
+          <img src="hp/18.png" alt="Top left: success rate against chain length; the GA with crowding reaches 47, 48 and 9 of 48. Top right: lowest energies for N = 36. Bottom: energy and diversity against generation for one run each of crowding, the naive GA and no crossover." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>With crowding the GA finds the ground state in 47, 48 and 9 of 48 runs, the best of any blind method on N = 20 and on a par with annealing at N = 36. Bottom: in one run of each, the crowding population keeps 16–50 distinct contact maps and keeps improving after the naive GA has frozen.</p>
+        </div>
+      </section>
+    </details>
+
+    <footer><a href="../index.html">← All projects</a></footer>
+  </div>
+
+  <p class="counter" aria-live="polite"></p>
+
+  <script>
+    // Numbering: computed from the page, so moving a figure between the talk and the extras renumbers everything.
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const extras = Array.from(document.querySelectorAll(".xfig"));
+      const num = new Map(slides.map((s, i) => [s.id, i + 1]));
+      const xnum = new Map(extras.map((s, i) => [s.id, i + 1]));
+      slides.forEach((s, i) => { s.querySelector(".num").textContent = (i + 1) + " / " + slides.length; });
+      extras.forEach((s, i) => { s.querySelector(".num").textContent = "Extra " + (i + 1) + " / " + extras.length; });
+      document.querySelector(".xcount").textContent = extras.length;
+      document.querySelectorAll("a.ref").forEach(a => {
+        const id = a.getAttribute("href").slice(1);
+        if (num.has(id)) a.textContent = a.textContent.replace(/\d+/, num.get(id));
+        else if (xnum.has(id)) a.textContent = a.textContent.replace(/(s|S)lide \d+/, (m, s) => (s === "S" ? "E" : "e") + "xtra " + xnum.get(id));
+        else a.replaceWith(document.createTextNode(a.textContent.replace(/^(s|S)lide \d+/, "$1lide (cut)")));
+      });
+      document.querySelectorAll("[data-range]").forEach(span => {
+        const act = document.getElementById(span.dataset.range);
+        const mine = [];
+        for (let el = act.nextElementSibling; el && !el.classList.contains("act"); el = el.nextElementSibling)
+          if (el.classList.contains("slide")) mine.push(num.get(el.id));
+        span.textContent = mine.length > 1 ? mine[0] + "–" + mine[mine.length - 1] : (mine[0] || "");
+      });
+      // A link to an extra figure (or to the drop-down) opens it first
+      const box = document.getElementById("extras");
+      function openFor(hash) { if (hash && box.querySelector(hash) || hash === "#extras") box.open = true; }
+      document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => openFor(a.getAttribute("href"))));
+      openFor(location.hash);
+    })();
+
+    // Present mode: full screen, scroll snaps one slide per screen, arrows/space/page keys move between slides.
+    (function () {
+      const root = document.documentElement;
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const counter = document.querySelector(".counter");
+      const button = document.querySelector("button.present");
+      const navLinks = Array.from(document.querySelectorAll(".bar nav a"));
+      let current = 0;
+
+      // Track which slide is on screen (for present-mode keys and the part links in the bar)
+      const seen = new IntersectionObserver(entries => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          current = slides.indexOf(e.target);
+          counter.textContent = (current + 1) + " / " + slides.length;
+          let act = e.target.previousElementSibling;
+          while (act && !act.classList.contains("act")) act = act.previousElementSibling;
+          if (act) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + act.id));
+        }
+      }, { threshold: 0.55 });
+      slides.forEach(s => seen.observe(s));
+
+      function go(i) {
+        current = Math.max(0, Math.min(slides.length - 1, i));
+        slides[current].scrollIntoView({ block: "start" });
+      }
+      function enter() {
+        const start = current;
+        root.classList.add("present");
+        // Present mode shows every slide's figure at once, so load them all now
+        document.querySelectorAll(".slide .fig img").forEach(img => img.loading = "eager");
+        if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
+        requestAnimationFrame(() => go(start));
+      }
+      function leave() {
+        const at = current;
+        root.classList.remove("present");
+        if (document.fullscreenElement) document.exitFullscreen();
+        requestAnimationFrame(() => go(at));
+      }
+
+      button.addEventListener("click", enter);
+      document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement && root.classList.contains("present")) leave();
+      });
+      document.addEventListener("keydown", e => {
+        if (!root.classList.contains("present")) return;
+        const next = ["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"];
+        const prev = ["ArrowLeft", "ArrowUp", "PageUp", "Backspace"];
+        if (next.includes(e.key)) { e.preventDefault(); go(current + 1); }
+        else if (prev.includes(e.key)) { e.preventDefault(); go(current - 1); }
+        else if (e.key === "Home") { e.preventDefault(); go(0); }
+        else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
+        else if (e.key === "Escape") leave();
+      });
+    })();
+  </script>
+</body>
+</html>
