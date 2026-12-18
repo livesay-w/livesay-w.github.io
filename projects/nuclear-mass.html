@@ -51,7 +51,7 @@
     .wrap { max-width: 76rem; margin: 0 auto; padding: 0 1.5rem; }
     .prose { max-width: 44rem; }
 
-    /* Top bar: back link, part links, present button */
+    /* Top bar: back link, part links */
     .bar {
       position: sticky; top: 0; z-index: 10;
       background: color-mix(in srgb, var(--paper) 92%, transparent);
@@ -63,12 +63,6 @@
     .bar nav { display: flex; gap: 1rem; overflow-x: auto; flex: 1; min-width: 0; white-space: nowrap; scrollbar-width: none; }
     .bar nav a { color: var(--muted); text-decoration: none; }
     .bar nav a:hover, .bar nav a.on { color: var(--ink); }
-    button.present {
-      margin-left: auto;
-      font: inherit; font-weight: 600; cursor: pointer;
-      color: var(--paper); background: var(--ink);
-      border: 0; border-radius: 3px; padding: 0.35rem 0.8rem;
-    }
 
     /* Title block */
     header.title { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--rule); }
@@ -150,7 +144,7 @@
     section.end h2 { font-family: var(--serif); font-weight: 600; font-size: 1.8rem; margin: 0 0 1rem; }
     section.end li { margin: 0 0 0.6rem; }
 
-    /* Extra figures: a drop-down below the talk, not numbered with the slides and not shown in present mode */
+    /* Extra figures: a drop-down below the main story, numbered separately */
     details.extras { border-top: 1px solid var(--rule); padding: 2rem 0; scroll-margin-top: 3rem; }
     details.extras > summary { cursor: pointer; font-family: var(--serif); font-size: 1.8rem; font-weight: 600; }
     details.extras > summary .hint { font-family: var(--sans); font-size: 0.95rem; font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
@@ -159,21 +153,6 @@
     .xfig h3 { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; line-height: 1.2; margin: 0 0 0.8rem; }
     .xfig .fig, .xfig .cap { width: min(100%, 56rem); }
     footer { border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: 0.9rem; }
-
-    /* Present mode: full screen, one figure per screen, nothing else */
-    .counter { display: none; }
-    html.present { scroll-snap-type: y mandatory; scroll-behavior: auto; background: #fff; }
-    html.present body { background: #fff; }
-    html.present .bar, html.present header.title, html.present .act, html.present .sub, html.present .intro,
-    html.present section.end, html.present details.extras, html.present footer,
-    html.present .kicker, html.present .slide h3, html.present .cap { display: none; }
-    html.present .wrap { max-width: none; padding: 0; }
-    html.present .slide { height: 100vh; min-height: 0; padding: 0; border: 0; scroll-snap-align: start; scroll-snap-stop: always; align-items: center; }
-    html.present .fig { width: min(100vw, calc(100vh * 16 / 9)); min-width: 0; border: 0; border-radius: 0; }
-    html.present .counter {
-      display: block; position: fixed; right: 1rem; bottom: 0.6rem; z-index: 20;
-      color: #9a9893; font-size: 0.8rem; font-variant-numeric: tabular-nums;
-    }
 
     @media (max-width: 44rem) {
       .slide { min-height: 0; padding: 2.5rem 0; }
@@ -194,7 +173,6 @@
         <a href="#act3">3 · Results</a>
         <a href="#extras">Extras</a>
       </nav>
-      <button class="present" type="button" title="Full screen, one figure per screen. Arrow keys or space to move, Esc to leave.">Present ▶</button>
     </div>
   </div>
 
@@ -220,7 +198,7 @@
           <span class="t"><span class="m">± a<sub>P</sub>/√A</span><small>pairing: even-even bound more, odd-odd less</small></span>
         </div>
         <p>Energies are in MeV. Every term is a piece of physics, and together they make a formula of 33 nodes, counted the way the search counts them. The data are the 2020 Atomic Mass Evaluation (AME2020); the search tool is PySR.</p>
-        <p>The slides below are my talk, in three parts. <strong>Present ▶</strong> (top right) shows them full screen, one at a time. The full research figures are in <a href="#extras">Extra figures</a> at the bottom.</p>
+        <p>The story below is in three parts, told one figure at a time. The full research figures, step by step, are in <a href="#extras">Extra figures</a> at the bottom.</p>
       </div>
       <h2 class="small">Going in: what we know and what we don't</h2>
       <p class="known-lead">The search is handed numbers and a list of operators. It is never shown the textbook formula, except in tests where the data were made from it on purpose.</p>
@@ -309,7 +287,7 @@
         </figure>
         <div class="cap">
           <p>A size ladder. Each run plants the textbook formula cut to its first 1–5 terms, with no noise, at the real nuclei, and searches blind with up to 6 nodes more than the law needs. Volume and volume + surface come back exactly. Once Z enters, with Coulomb, nothing does: the best formulas reach 0.8, 1.1 and 3.4 MeV and are not the planted law.</p>
-          <p>Two reasons. The real nuclei sit in a narrow valley, N/Z between 1.0 and 1.55, where many different formulas agree to within a few MeV. And there are no stepping stones: once Z enters, a truncated textbook formula is worse than simple lookalikes of the same size, so the search has nothing to climb toward the true law. Spreading the planted data over a wide (Z, N) grid did not help, nor did fitting one term at a time to the residuals (<a class="ref" href="#x4">extras 4–5</a>). An earlier operator set with log was worse still: there, even volume + surface failed, because over this range A log A imitates A<sup>2/3</sup>.</p>
+          <p>Two reasons. The real nuclei sit in a narrow valley, N/Z between 1.0 and 1.55, where many different formulas agree to within a few MeV. And there are no stepping stones: once Z enters, a truncated textbook formula is worse than simple lookalikes of the same size, so the search has nothing to climb toward the true law. Spreading the planted data over a wide (Z, N) grid did not help, nor did fitting one term at a time to the residuals (<a class="ref" href="#x4">extra figures 4–5</a>). An earlier operator set with log was worse still: there, even volume + surface failed, because over this range A log A imitates A<sup>2/3</sup>.</p>
         </div>
       </section>
 
@@ -362,7 +340,7 @@
           <img src="nuclear/07.png" alt="RMS error against complexity, log scale, for searches trained on nuclei with A below 150. Dashed training curves for 4 seeds fall smoothly together to about 2.2 MeV. Solid test curves on the 1,080 heavier nuclei jump up and down by factors of 5 from one complexity to the next and differ between seeds, ending between 2.9 and 14 MeV; a horizontal line marks the textbook formula fitted the same way, 15.6 MeV." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Each search sees only nuclei with A &lt; 150 and is tested on the 1,080 heavier ones. The training errors (dashed) fall smoothly and agree. The test errors jump from one formula to the next (6.8 MeV at 13 nodes, 31 at 14) and from seed to seed: each seed's most accurate formula errs 13.7, 6.7, 2.9 and 14.1 MeV. With a random split instead, test error equals training error at every size (<a class="ref" href="#x9">extra 9</a>): inside the data an extra node never costs anything.</p>
+          <p>Each search sees only nuclei with A &lt; 150 and is tested on the 1,080 heavier ones. The training errors (dashed) fall smoothly and agree. The test errors jump from one formula to the next (6.8 MeV at 13 nodes, 31 at 14) and from seed to seed: each seed's most accurate formula errs 13.7, 6.7, 2.9 and 14.1 MeV. With a random split instead, test error equals training error at every size (<a class="ref" href="#x9">figure 9</a>): inside the data an extra node never costs anything.</p>
           <p>The textbook formula fitted the same way errs 15.6 MeV: its five coefficients are correlated and drift when fitted on part of the chart, and 57 of the 123 blind formulas extrapolate better. What decides extrapolation is each formula's shape, not its size. Can the good ones be spotted without the heavy data? Agreement with the other seeds' predictions, which needs only Z and N, has a rank correlation of 0.42 with the real test error: a hint, not a tool.</p>
         </div>
       </section>
@@ -430,7 +408,7 @@
     </section>
 
     <details class="extras" id="extras">
-      <summary>Extra figures<span class="hint"><span class="xcount"></span> more, not part of the talk: the full research figures, step by step</span></summary>
+      <summary>Extra figures<span class="hint"><span class="xcount"></span> more: the full research figures, step by step</span></summary>
 
       <section class="xfig" id="x1">
         <p class="kicker"><span class="num"></span></p>
@@ -439,7 +417,7 @@
           <img src="nuclear/12.png" alt="Chart of nuclides with measured and estimated nuclei, and binding energy per nucleon against A." loading="lazy">
         </figure>
         <div class="cap">
-          <p>The full data figure behind <a class="ref" href="#s1">slide 1</a>: measured and AME-estimated nuclei on the chart, and binding energy per nucleon. The table is read directly from AME's fixed-width file. The reader is checked against known binding energies (<sup>2</sup>H, <sup>4</sup>He, <sup>12</sup>C, <sup>208</sup>Pb), against the three most bound nuclei per nucleon (<sup>62</sup>Ni, <sup>58</sup>Fe, <sup>56</sup>Fe), and against the most bound isobar at several A.</p>
+          <p>The full data figure behind <a class="ref" href="#s1">figure 1</a>: measured and AME-estimated nuclei on the chart, and binding energy per nucleon. The table is read directly from AME's fixed-width file. The reader is checked against known binding energies (<sup>2</sup>H, <sup>4</sup>He, <sup>12</sup>C, <sup>208</sup>Pb), against the three most bound nuclei per nucleon (<sup>62</sup>Ni, <sup>58</sup>Fe, <sup>56</sup>Fe), and against the most bound isobar at several A.</p>
         </div>
       </section>
 
@@ -450,7 +428,7 @@
           <img src="nuclear/13.png" alt="Four panels: binding per nucleon built term by term; RMS error as each term is added; residuals against N, with peaks at the magic numbers 28, 50, 82 and 126 and the largest misses, up to 25 MeV, at light neutron-rich boron and carbon isotopes; histograms of residuals without pairing, even-even shifted to +1.23 MeV and odd-odd to −1.20 MeV." loading="lazy">
         </figure>
         <div class="cap">
-          <p>The least-squares fit of <a class="ref" href="#s2">slide 2</a> in full. Bottom left: the residuals already show what the formula leaves out. They peak at the magic numbers N = 28, 50, 82 and 126, the shell structure of <a class="ref" href="#s9">slide 9</a>, and the largest misses are light neutron-rich isotopes. Bottom right, why the pairing term is there: without it, even-even nuclei sit 1.2 MeV above the formula and odd-odd ones 1.2 MeV below; with it, both means are within 0.1 MeV of zero.</p>
+          <p>The least-squares fit of <a class="ref" href="#s2">figure 2</a> in full. Bottom left: the residuals already show what the formula leaves out. They peak at the magic numbers N = 28, 50, 82 and 126, the shell structure of <a class="ref" href="#s9">figure 9</a>, and the largest misses are light neutron-rich isotopes. Bottom right, why the pairing term is there: without it, even-even nuclei sit 1.2 MeV above the formula and odd-odd ones 1.2 MeV below; with it, both means are within 0.1 MeV of zero.</p>
         </div>
       </section>
 
@@ -494,7 +472,7 @@
           <img src="nuclear/17.png" alt="Size ladder: Pareto fronts for the textbook formula truncated to 1 to 5 terms, each against its planted size." loading="lazy">
         </figure>
         <div class="cap">
-          <p>The research version of <a class="ref" href="#s4">slide 4</a>, run with the algebraic operator set (no exp or log). The same ladder with log among the operators failed already at volume + surface, because A log A imitates A<sup>2/3</sup> over the real range of A; removing exp and log was what recovered the two-term law.</p>
+          <p>The research version of <a class="ref" href="#s4">figure 4</a>, run with the algebraic operator set (no exp or log). The same ladder with log among the operators failed already at volume + surface, because A log A imitates A<sup>2/3</sup> over the real range of A; removing exp and log was what recovered the two-term law.</p>
         </div>
       </section>
 
@@ -505,7 +483,7 @@
           <img src="nuclear/18.png" alt="Four panels of isobar-fit coefficients against A with error bars, each with the textbook curve and the 1D symbolic-regression curve: curvature, the most bound Z over A, the pairing coefficient, and binding along the valley floor minus the textbook formula, which peaks at +3 MeV near tin-132 and +9 MeV at lead-208." loading="lazy">
         </figure>
         <div class="cap">
-          <p>The research fits use the vertex form of each parabola, B = B<sub>max</sub>(A) + c<sub>2</sub>(A)(Z − Z<sub>0</sub>(A))<sup>2</sup> + c<sub>3</sub>(A) P, whose coefficients are better determined than c<sub>0</sub> and c<sub>1</sub>. Each isobar's parabola fits its nuclei to 0.62 MeV RMS, against 3.29 for the textbook formula on the same nuclei, so most of the textbook's error is in how the coefficients vary with A. Every coefficient wiggles at the shell closures by 4–7 of its error bars, which is what lets lookalikes fit as well as the true shapes (<a class="ref" href="#s5">slide 5</a>). Bottom right: along the valley floor the textbook formula underbinds <sup>208</sup>Pb by 9 MeV.</p>
+          <p>The research fits use the vertex form of each parabola, B = B<sub>max</sub>(A) + c<sub>2</sub>(A)(Z − Z<sub>0</sub>(A))<sup>2</sup> + c<sub>3</sub>(A) P, whose coefficients are better determined than c<sub>0</sub> and c<sub>1</sub>. Each isobar's parabola fits its nuclei to 0.62 MeV RMS, against 3.29 for the textbook formula on the same nuclei, so most of the textbook's error is in how the coefficients vary with A. Every coefficient wiggles at the shell closures by 4–7 of its error bars, which is what lets lookalikes fit as well as the true shapes (<a class="ref" href="#s5">figure 5</a>). Bottom right: along the valley floor the textbook formula underbinds <sup>208</sup>Pb by 9 MeV.</p>
         </div>
       </section>
 
@@ -516,7 +494,7 @@
           <img src="nuclear/19.png" alt="Pooled Pareto front of the blind search on real data with the elbow marked and the textbook ladder overlaid, on fitted and never-fitted nuclei." loading="lazy">
         </figure>
         <div class="cap">
-          <p>The figure behind <a class="ref" href="#s6">slide 6</a>, with the elbow formula and the textbook terms labelled. Elbow rule: the last formula on the pooled front whose drop in ln(loss) per added node is at least 0.2, about a 10% cut in RMS error per node.</p>
+          <p>The figure behind <a class="ref" href="#s6">figure 6</a>, with the elbow formula and the textbook terms labelled. Elbow rule: the last formula on the pooled front whose drop in ln(loss) per added node is at least 0.2, about a 10% cut in RMS error per node.</p>
         </div>
       </section>
 
@@ -527,7 +505,7 @@
           <img src="nuclear/20.png" alt="Left: training and test error against complexity for a random split, nearly identical. Middle: training on A below 150 and testing on heavier nuclei, 4 seeds. Right: each formula's test error against its disagreement with the other seeds, rank correlation 0.42." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Left: a random half of the nuclei for training, the rest for testing. Test error equals training error at every complexity, so inside the data there is no overfitting to see. Middle: the A &lt; 150 split of <a class="ref" href="#s7">slide 7</a>. Right: the label-free check, each formula's disagreement with the other seeds' median prediction on the heavy nuclei against its true test error (rank correlation 0.42, about the same as training error's 0.41).</p>
+          <p>Left: a random half of the nuclei for training, the rest for testing. Test error equals training error at every complexity, so inside the data there is no overfitting to see. Middle: the A &lt; 150 split of <a class="ref" href="#s7">figure 7</a>. Right: the label-free check, each formula's disagreement with the other seeds' median prediction on the heavy nuclei against its true test error (rank correlation 0.42, about the same as training error's 0.41).</p>
         </div>
       </section>
 
@@ -538,7 +516,7 @@
           <img src="nuclear/21.png" alt="Pareto fronts of four seeds, and pairwise differences between their best formulas on fitted nuclei, AME estimates and a wide grid." loading="lazy">
         </figure>
         <div class="cap">
-          <p>The figure behind <a class="ref" href="#s8">slide 8</a>. The wide grid covers Z = 8–110 and N/Z = 0.6–2.0, far outside the measured nuclei.</p>
+          <p>The figure behind <a class="ref" href="#s8">figure 8</a>. The wide grid covers Z = 8–110 and N/Z = 0.6–2.0, far outside the measured nuclei.</p>
         </div>
       </section>
 
@@ -549,7 +527,7 @@
           <img src="nuclear/22.png" alt="Top: chart of the most accurate blind formula's residuals, with orange ridges at the magic numbers. Bottom: mean residual at each N and at each Z for the textbook formula and the blind formula, both peaking at the magic numbers." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Top: what the most accurate blind formula (45 nodes) misses. Its residuals show the same ridges at the magic numbers as the textbook formula's (<a class="ref" href="#s9">slide 9</a>). Bottom: mean residuals at each N and Z for both formulas. The blind formula flattens the background between the shells but keeps the peaks: its extra nodes captured no shell structure.</p>
+          <p>Top: what the most accurate blind formula (45 nodes) misses. Its residuals show the same ridges at the magic numbers as the textbook formula's (<a class="ref" href="#s9">figure 9</a>). Bottom: mean residuals at each N and Z for both formulas. The blind formula flattens the background between the shells but keeps the peaks: its extra nodes captured no shell structure.</p>
         </div>
       </section>
 
@@ -560,7 +538,7 @@
           <img src="nuclear/23.png" alt="Pareto fronts of the shell-term searches with distance-to-magic and open-shell-count inputs, and mean residual against N for the textbook formula with and without each term." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Fronts of the two shell searches, each run on the textbook formula's leftovers, with the chosen terms marked, and their effect on the residuals (<a class="ref" href="#s10">slide 10</a>). Each search was first checked on a planted shell term. The distance search returned its planted term exactly; the open-shell search did not.</p>
+          <p>Fronts of the two shell searches, each run on the textbook formula's leftovers, with the chosen terms marked, and their effect on the residuals (<a class="ref" href="#s10">figure 10</a>). Each search was first checked on a planted shell term. The distance search returned its planted term exactly; the open-shell search did not.</p>
         </div>
       </section>
 
@@ -571,7 +549,7 @@
           <img src="nuclear/24.png" alt="RMS error on three tests for every kind of formula: textbook, textbook plus each shell term, slice and merge, blind elbow and blind most accurate per seed." loading="lazy">
         </figure>
         <div class="cap">
-          <p>The full version of <a class="ref" href="#s11">slide 11</a>, including the distance shell term and the blind elbow formulas; the numbers are those in the table at the start of Part 3.</p>
+          <p>The full version of <a class="ref" href="#s11">figure 11</a>, including the distance shell term and the blind elbow formulas; the numbers are those in the table at the start of Part 3.</p>
         </div>
       </section>
     </details>
@@ -579,23 +557,21 @@
     <footer><a href="../index.html">← All projects</a></footer>
   </div>
 
-  <p class="counter" aria-live="polite"></p>
-
   <script>
-    // Numbering: computed from the page, so moving a figure between the talk and the extras renumbers everything.
+    // Numbering: computed from the page, so moving a figure between the main story and the extras renumbers everything.
     (function () {
       const slides = Array.from(document.querySelectorAll(".slide"));
       const extras = Array.from(document.querySelectorAll(".xfig"));
       const num = new Map(slides.map((s, i) => [s.id, i + 1]));
       const xnum = new Map(extras.map((s, i) => [s.id, i + 1]));
-      slides.forEach((s, i) => { s.querySelector(".num").textContent = (i + 1) + " / " + slides.length; });
-      extras.forEach((s, i) => { s.querySelector(".num").textContent = "Extra " + (i + 1) + " / " + extras.length; });
+      slides.forEach((s, i) => { s.querySelector(".num").textContent = "Figure " + (i + 1); });
+      extras.forEach((s, i) => { s.querySelector(".num").textContent = "Extra figure " + (i + 1); });
       document.querySelector(".xcount").textContent = extras.length;
       document.querySelectorAll("a.ref").forEach(a => {
         const id = a.getAttribute("href").slice(1);
         if (num.has(id)) a.textContent = a.textContent.replace(/\d+/, num.get(id));
-        else if (xnum.has(id)) a.textContent = a.textContent.replace(/(s|S)lide \d+/, (m, s) => (s === "S" ? "E" : "e") + "xtra " + xnum.get(id));
-        else a.replaceWith(document.createTextNode(a.textContent.replace(/^(s|S)lide \d+/, "$1lide (cut)")));
+        else if (xnum.has(id)) a.textContent = a.textContent.replace(/(f|F)igure \d+/, (m, f) => (f === "F" ? "E" : "e") + "xtra figure " + xnum.get(id));
+        else a.replaceWith(document.createTextNode(a.textContent.replace(/^(f|F)igure \d+/, "$1igure (cut)")));
       });
       document.querySelectorAll("[data-range]").forEach(span => {
         const act = document.getElementById(span.dataset.range);
@@ -611,61 +587,19 @@
       openFor(location.hash);
     })();
 
-    // Present mode: full screen, scroll snaps one slide per screen, arrows/space/page keys move between slides.
+    // Highlight the part link in the top bar for the figure on screen
     (function () {
-      const root = document.documentElement;
       const slides = Array.from(document.querySelectorAll(".slide"));
-      const counter = document.querySelector(".counter");
-      const button = document.querySelector("button.present");
       const navLinks = Array.from(document.querySelectorAll(".bar nav a"));
-      let current = 0;
-
-      // Track which slide is on screen (for present-mode keys and the part links in the bar)
       const seen = new IntersectionObserver(entries => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
-          current = slides.indexOf(e.target);
-          counter.textContent = (current + 1) + " / " + slides.length;
           let act = e.target.previousElementSibling;
           while (act && !act.classList.contains("act")) act = act.previousElementSibling;
           if (act) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + act.id));
         }
       }, { threshold: 0.55 });
       slides.forEach(s => seen.observe(s));
-
-      function go(i) {
-        current = Math.max(0, Math.min(slides.length - 1, i));
-        slides[current].scrollIntoView({ block: "start" });
-      }
-      function enter() {
-        const start = current;
-        root.classList.add("present");
-        // Present mode shows every slide's figure at once, so load them all now
-        document.querySelectorAll(".slide .fig img").forEach(img => img.loading = "eager");
-        if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
-        requestAnimationFrame(() => go(start));
-      }
-      function leave() {
-        const at = current;
-        root.classList.remove("present");
-        if (document.fullscreenElement) document.exitFullscreen();
-        requestAnimationFrame(() => go(at));
-      }
-
-      button.addEventListener("click", enter);
-      document.addEventListener("fullscreenchange", () => {
-        if (!document.fullscreenElement && root.classList.contains("present")) leave();
-      });
-      document.addEventListener("keydown", e => {
-        if (!root.classList.contains("present")) return;
-        const next = ["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"];
-        const prev = ["ArrowLeft", "ArrowUp", "PageUp", "Backspace"];
-        if (next.includes(e.key)) { e.preventDefault(); go(current + 1); }
-        else if (prev.includes(e.key)) { e.preventDefault(); go(current - 1); }
-        else if (e.key === "Home") { e.preventDefault(); go(0); }
-        else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
-        else if (e.key === "Escape") leave();
-      });
     })();
   </script>
 </body>

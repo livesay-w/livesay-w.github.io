@@ -51,7 +51,7 @@
     .wrap { max-width: 76rem; margin: 0 auto; padding: 0 1.5rem; }
     .prose { max-width: 44rem; }
 
-    /* Top bar: back link, part links, present button */
+    /* Top bar: back link, part links */
     .bar {
       position: sticky; top: 0; z-index: 10;
       background: color-mix(in srgb, var(--paper) 92%, transparent);
@@ -63,12 +63,6 @@
     .bar nav { display: flex; gap: 1rem; overflow-x: auto; flex: 1; min-width: 0; white-space: nowrap; scrollbar-width: none; }
     .bar nav a { color: var(--muted); text-decoration: none; }
     .bar nav a:hover, .bar nav a.on { color: var(--ink); }
-    button.present {
-      margin-left: auto;
-      font: inherit; font-weight: 600; cursor: pointer;
-      color: var(--paper); background: var(--ink);
-      border: 0; border-radius: 3px; padding: 0.35rem 0.8rem;
-    }
 
     /* Title block */
     header.title { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--rule); }
@@ -150,7 +144,7 @@
     section.end h2 { font-family: var(--serif); font-weight: 600; font-size: 1.8rem; margin: 0 0 1rem; }
     section.end li { margin: 0 0 0.6rem; }
 
-    /* Extra figures: a drop-down below the talk, not numbered with the slides and not shown in present mode */
+    /* Extra figures: a drop-down below the main story, numbered separately */
     details.extras { border-top: 1px solid var(--rule); padding: 2rem 0; scroll-margin-top: 3rem; }
     details.extras > summary { cursor: pointer; font-family: var(--serif); font-size: 1.8rem; font-weight: 600; }
     details.extras > summary .hint { font-family: var(--sans); font-size: 0.95rem; font-weight: 400; color: var(--muted); margin-left: 0.5rem; }
@@ -159,21 +153,6 @@
     .xfig h3 { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; line-height: 1.2; margin: 0 0 0.8rem; }
     .xfig .fig, .xfig .cap { width: min(100%, 56rem); }
     footer { border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: 0.9rem; }
-
-    /* Present mode: full screen, one figure per screen, nothing else */
-    .counter { display: none; }
-    html.present { scroll-snap-type: y mandatory; scroll-behavior: auto; background: #fff; }
-    html.present body { background: #fff; }
-    html.present .bar, html.present header.title, html.present .act, html.present .sub, html.present .intro,
-    html.present section.end, html.present details.extras, html.present footer,
-    html.present .kicker, html.present .slide h3, html.present .cap { display: none; }
-    html.present .wrap { max-width: none; padding: 0; }
-    html.present .slide { height: 100vh; min-height: 0; padding: 0; border: 0; scroll-snap-align: start; scroll-snap-stop: always; align-items: center; }
-    html.present .fig { width: min(100vw, calc(100vh * 16 / 9)); min-width: 0; border: 0; border-radius: 0; }
-    html.present .counter {
-      display: block; position: fixed; right: 1rem; bottom: 0.6rem; z-index: 20;
-      color: #9a9893; font-size: 0.8rem; font-variant-numeric: tabular-nums;
-    }
 
     @media (max-width: 44rem) {
       .slide { min-height: 0; padding: 2.5rem 0; }
@@ -194,7 +173,6 @@
         <a href="#act3">3 · Results</a>
         <a href="#extras">Extras</a>
       </nav>
-      <button class="present" type="button" title="Full screen, one figure per screen. Arrow keys or space to move, Esc to leave.">Present ▶</button>
     </div>
   </div>
 
@@ -220,7 +198,7 @@
           <span class="t"><span class="m">]</span></span>
         </div>
         <p>Lattice units throughout, with λ = 1. Lowering m² plays the role of cooling: the field goes from disordered to ordered at m²<sub>c</sub> ≈ −3.823. In two dimensions this transition is in the Ising universality class, so Δσ has the exact value 1/8, and it serves as the check on the whole pipeline.</p>
-        <p>The slides below are my talk, in three parts. <strong>Present ▶</strong> (top right) shows them full screen, one at a time. More figures are in <a href="#extras">Extra figures</a> at the bottom.</p>
+        <p>The story below is in three parts, told one figure at a time. The details behind each step are in <a href="#extras">Extra figures</a> at the bottom.</p>
       </div>
       <h2 class="small">Going in: what we know and what we don't</h2>
       <p class="known-lead">Every method on this page starts from the same single input, the action S. Metropolis evaluates changes in S, the flow is trained on S alone, and the cluster update uses a symmetry of S. Everything else has to be found.</p>
@@ -236,7 +214,7 @@
           <h3>Unknown</h3>
           <ul>
             <li><strong>What a typical field looks like.</strong> Scoring a lattice is easy; finding the likely ones is not. An L = 512 lattice has 262,144 sites, so e<sup>−S</sup> lives in a 262,144-dimensional space, and its normalization Z = ∫ e<sup>−S</sup> dφ cannot be computed. Averages like ⟨<span class="fbar">φ</span>²⟩, where <span class="fbar">φ</span> = (1/V) Σ<sub>x</sub> φ<sub>x</sub> is φ averaged over the lattice, need samples, which is what the methods produce.</li>
-            <li><strong>Where the critical point is.</strong> m²<sub>c</sub> is not given. The classical picture, with no fluctuations, puts the transition at m² = 0; fluctuations move it to about −3.82, and it has to be measured (<a class="ref" href="#x3">slide 8</a>).</li>
+            <li><strong>Where the critical point is.</strong> m²<sub>c</sub> is not given. The classical picture, with no fluctuations, puts the transition at m² = 0; fluctuations move it to about −3.82, and it has to be measured (<a class="ref" href="#s3">figure 8</a>).</li>
             <li><strong>Δσ</strong>, as far as the simulation is concerned: nothing in the code is told its value.</li>
           </ul>
         </div>
@@ -344,6 +322,28 @@
         <p class="note">The fit is 0.7σ from 1/8 (statistical and systematic errors combined). m²<sub>c</sub> is not universal, so no exact value exists to compare with; the crossings of the three largest pairs fall between −3.8237 and −3.8233, and the measurement is a result in its own right.</p>
       </div>
 
+      <section class="slide" id="s3">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Locating m²<sub>c</sub>: the Binder curves cross</h3>
+        <figure class="fig">
+          <img src="phi4/03.png" alt="Left: fluctuation peaks for L = 8 to 32 that shift with L. Right: Binder cumulant against m² for L = 8 to 512, all crossing at one point." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>Left: each lattice size has its fluctuation peak at a different m², and the peak moves as L grows, so no single size pins down the critical point. Right: the Binder cumulant U₄ = 1 − ⟨<span class="fbar">φ</span>⁴⟩/3⟨<span class="fbar">φ</span>²⟩² does not depend on L at the critical point, so the curves for all sizes cross there, at m²<sub>c</sub> = −3.8234. At the largest pair, (256, 512), U₄ = 0.6115 ± 0.0009, against the Ising value 0.61069.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="s21">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>χ ∝ L<sup>7/4</sup> over a 64× range in L</h3>
+        <figure class="fig">
+          <img src="phi4/21.png" alt="Left: susceptibility at the critical point from L = 8 to 512 on a line of slope 7/4. Right: χ/L^(7/4), nearly flat." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>The axis from <a class="ref" href="#s2">figure 2</a>, filled in: χ at m²<sub>c</sub> from L = 8 to 512 on a line of slope 7/4 = 2 − 2 · (1/8). Right: a pure power law would make χ/L<sup>7/4</sup> flat; the slight drift is the finite-size correction fitted on <a class="ref" href="#s20">figure 10</a>.</p>
+        </div>
+      </section>
+
       <section class="slide" id="s20">
         <p class="kicker"><span class="num"></span></p>
         <h3>Δσ converges onto 1/8</h3>
@@ -369,18 +369,7 @@
     </section>
 
     <details class="extras" id="extras">
-      <summary>Extra figures<span class="hint"><span class="xcount"></span> more, not part of the talk</span></summary>
-
-      <section class="xfig" id="x3">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>Locating m²<sub>c</sub>: the Binder curves cross</h3>
-        <figure class="fig">
-          <img src="phi4/03.png" alt="Left: fluctuation peaks for L = 8 to 32 that shift with L. Right: Binder cumulant against m² for L = 8 to 512, all crossing at one point." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>Left: each lattice size has its fluctuation peak at a different m², and the peak moves as L grows, so no single size pins down the critical point. Right: the Binder cumulant U₄ = 1 − ⟨<span class="fbar">φ</span>⁴⟩/3⟨<span class="fbar">φ</span>²⟩² does not depend on L at the critical point, so the curves for all sizes cross there, at m²<sub>c</sub> = −3.8234. At the largest pair, (256, 512), U₄ = 0.6115 ± 0.0009, against the Ising value 0.61069.</p>
-        </div>
-      </section>
+      <summary>Extra figures<span class="hint"><span class="xcount"></span> more: the details behind each step</span></summary>
 
       <section class="xfig" id="x4">
         <p class="kicker"><span class="num"></span></p>
@@ -536,17 +525,6 @@
         </div>
       </section>
 
-      <section class="xfig" id="x21">
-        <p class="kicker"><span class="num"></span></p>
-        <h3>χ ∝ L<sup>7/4</sup> over a 64× range in L</h3>
-        <figure class="fig">
-          <img src="phi4/21.png" alt="Left: susceptibility at the critical point from L = 8 to 512 on a line of slope 7/4. Right: χ/L^(7/4), nearly flat." loading="lazy">
-        </figure>
-        <div class="cap">
-          <p>The axis from <a class="ref" href="#s2">slide 2</a>, filled in: χ at m²<sub>c</sub> from L = 8 to 512 on a line of slope 7/4 = 2 − 2 · (1/8). Right: a pure power law would make χ/L<sup>7/4</sup> flat; the slight drift is the finite-size correction fitted on <a class="ref" href="#s20">slide 10</a>.</p>
-        </div>
-      </section>
-
       <section class="xfig" id="x22">
         <p class="kicker"><span class="num"></span></p>
         <h3>256× more sites at the critical point</h3>
@@ -576,7 +554,7 @@
           <img src="phi4/24.png" alt="Four traces of the lattice-average field φ̄ over 3000 steps at L = 8 near the critical point: Metropolis with ±1.5 steps switches sign slowly; Metropolis with ±4 steps switches even more slowly; random whole-lattice proposals are never accepted; the trained flow jumps between positive and negative φ̄ every few steps." loading="lazy">
         </figure>
         <div class="cap">
-          <p>Is the flow just Metropolis with bigger steps? No. At L = 8 near m²<sub>c</sub>, without the global flip, Metropolis with ±1.5 steps accepts 42% of moves, but <span class="fbar">φ</span> takes ~890 sweeps to forget its sign: the whole lattice has to climb over the barrier one site at a time. Wider ±4 steps are worse, since most land uphill and are rejected. Proposing whole random lattices (the flow before training) fails completely: none of 200,000 is accepted. The trained flow also proposes whole lattices, but learned ones that look like φ⁴ configurations: 45% are accepted, and <span class="fbar">φ</span> decorrelates in ~7 proposals, without the flow being told about the φ → −φ symmetry. The catch: one proposal costs more than a sweep, and training breaks down as L grows (<a class="ref" href="#x13">slide 0</a>).</p>
+          <p>Is the flow just Metropolis with bigger steps? No. At L = 8 near m²<sub>c</sub>, without the global flip, Metropolis with ±1.5 steps accepts 42% of moves, but <span class="fbar">φ</span> takes ~890 sweeps to forget its sign: the whole lattice has to climb over the barrier one site at a time. Wider ±4 steps are worse, since most land uphill and are rejected. Proposing whole random lattices (the flow before training) fails completely: none of 200,000 is accepted. The trained flow also proposes whole lattices, but learned ones that look like φ⁴ configurations: 45% are accepted, and <span class="fbar">φ</span> decorrelates in ~7 proposals, without the flow being told about the φ → −φ symmetry. The catch: one proposal costs more than a sweep, and training breaks down as L grows (<a class="ref" href="#x13">figure 0</a>).</p>
         </div>
       </section>
     </details>
@@ -584,23 +562,21 @@
     <footer><a href="../index.html">← All projects</a></footer>
   </div>
 
-  <p class="counter" aria-live="polite"></p>
-
   <script>
-    // Numbering: computed from the page, so moving a figure between the talk and the extras renumbers everything.
+    // Numbering: computed from the page, so moving a figure between the main story and the extras renumbers everything.
     (function () {
       const slides = Array.from(document.querySelectorAll(".slide"));
       const extras = Array.from(document.querySelectorAll(".xfig"));
       const num = new Map(slides.map((s, i) => [s.id, i + 1]));
       const xnum = new Map(extras.map((s, i) => [s.id, i + 1]));
-      slides.forEach((s, i) => { s.querySelector(".num").textContent = (i + 1) + " / " + slides.length; });
-      extras.forEach((s, i) => { s.querySelector(".num").textContent = "Extra " + (i + 1) + " / " + extras.length; });
+      slides.forEach((s, i) => { s.querySelector(".num").textContent = "Figure " + (i + 1); });
+      extras.forEach((s, i) => { s.querySelector(".num").textContent = "Extra figure " + (i + 1); });
       document.querySelector(".xcount").textContent = extras.length;
       document.querySelectorAll("a.ref").forEach(a => {
         const id = a.getAttribute("href").slice(1);
         if (num.has(id)) a.textContent = a.textContent.replace(/\d+/, num.get(id));
-        else if (xnum.has(id)) a.textContent = a.textContent.replace(/(s|S)lide \d+/, (m, s) => (s === "S" ? "E" : "e") + "xtra " + xnum.get(id));
-        else a.replaceWith(document.createTextNode(a.textContent.replace(/^(s|S)lide \d+/, "$1lide (cut)")));
+        else if (xnum.has(id)) a.textContent = a.textContent.replace(/(f|F)igure \d+/, (m, f) => (f === "F" ? "E" : "e") + "xtra figure " + xnum.get(id));
+        else a.replaceWith(document.createTextNode(a.textContent.replace(/^(f|F)igure \d+/, "$1igure (cut)")));
       });
       document.querySelectorAll("[data-range]").forEach(span => {
         const act = document.getElementById(span.dataset.range);
@@ -616,61 +592,19 @@
       openFor(location.hash);
     })();
 
-    // Present mode: full screen, scroll snaps one slide per screen, arrows/space/page keys move between slides.
+    // Highlight the part link in the top bar for the figure on screen
     (function () {
-      const root = document.documentElement;
       const slides = Array.from(document.querySelectorAll(".slide"));
-      const counter = document.querySelector(".counter");
-      const button = document.querySelector("button.present");
       const navLinks = Array.from(document.querySelectorAll(".bar nav a"));
-      let current = 0;
-
-      // Track which slide is on screen (for present-mode keys and the part links in the bar)
       const seen = new IntersectionObserver(entries => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
-          current = slides.indexOf(e.target);
-          counter.textContent = (current + 1) + " / " + slides.length;
           let act = e.target.previousElementSibling;
           while (act && !act.classList.contains("act")) act = act.previousElementSibling;
           if (act) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + act.id));
         }
       }, { threshold: 0.55 });
       slides.forEach(s => seen.observe(s));
-
-      function go(i) {
-        current = Math.max(0, Math.min(slides.length - 1, i));
-        slides[current].scrollIntoView({ block: "start" });
-      }
-      function enter() {
-        const start = current;
-        root.classList.add("present");
-        // Present mode shows every slide's figure at once, so load them all now
-        document.querySelectorAll(".slide .fig img").forEach(img => img.loading = "eager");
-        if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
-        requestAnimationFrame(() => go(start));
-      }
-      function leave() {
-        const at = current;
-        root.classList.remove("present");
-        if (document.fullscreenElement) document.exitFullscreen();
-        requestAnimationFrame(() => go(at));
-      }
-
-      button.addEventListener("click", enter);
-      document.addEventListener("fullscreenchange", () => {
-        if (!document.fullscreenElement && root.classList.contains("present")) leave();
-      });
-      document.addEventListener("keydown", e => {
-        if (!root.classList.contains("present")) return;
-        const next = ["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"];
-        const prev = ["ArrowLeft", "ArrowUp", "PageUp", "Backspace"];
-        if (next.includes(e.key)) { e.preventDefault(); go(current + 1); }
-        else if (prev.includes(e.key)) { e.preventDefault(); go(current - 1); }
-        else if (e.key === "Home") { e.preventDefault(); go(0); }
-        else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
-        else if (e.key === "Escape") leave();
-      });
     })();
   </script>
 </body>
