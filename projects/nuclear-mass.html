@@ -185,7 +185,7 @@
         <p class="lede">The binding energy of every nucleus, from oxygen to uranium, is described to about 0.3% by a five-term formula built by hand in the 1930s from a picture of the nucleus as a charged liquid drop. Symbolic regression searches over formulas themselves, not just their coefficients. So I asked two questions. Given only the measured masses, can it find that formula? And is the textbook formula the best trade-off between accuracy and size, the "elbow" of the curve?</p>
         <div class="result">
           <span class="num">Not blind, and not at the elbow</span>
-          <span class="what">A blind search finds lookalike formulas that match the textbook's accuracy with half as many terms. Searching one coefficient at a time recovers the exact formula, but only on noise-free data.</span>
+          <span class="what">A blind search finds lookalike formulas that match the textbook's accuracy with half as many terms. Searching one coefficient at a time recovers the exact formula, but only on noise-free data: random noise a tenth the size of the real error already breaks it.</span>
           <span class="num">Four seeds, four unrelated formulas</span>
           <span class="what">They agree to about 1 MeV on the data and differ by up to 123 MeV away from it: fits, not laws. The textbook formula is the same every time. Told where the nuclear shells close, the search found a correction to it that gives the best fit in the project: 1.97 MeV, against the textbook's 3.29.</span>
         </div>
@@ -299,7 +299,19 @@
         </figure>
         <div class="cap">
           <p>At fixed A every term of the formula is constant, linear or quadratic in Z, so each isobar is a parabola, B = c<sub>0</sub>(A) + c<sub>1</sub>(A) Z + c<sub>2</sub>(A) Z<sup>2</sup> + c<sub>3</sub>(A) P, with pairing as an offset (left). I fit a parabola to each of the 226 isobars with at least 6 measured nuclei, ran a one-dimensional search for each coefficient as a function of A, then merged the pieces and refitted every constant together. Each 1D search has stepping stones: one term, in one variable, at a time.</p>
-          <p>On noise-free textbook data this returns <strong>the full five-term formula exactly</strong> (RMS 3 × 10<sup>−7</sup> MeV), where the blind search stopped at two terms. On real data it gives the most accurate formula of its size, 2.70 MeV, but built from polynomial lookalikes: the curvature comes back as 0.241 + 67.0/A instead of a<sub>C</sub>/A<sup>1/3</sup> + 4a<sub>A</sub>/A. Right: the shell wiggles in the data are larger than the difference between the two shapes, and fitting the textbook shape to these points gives a<sub>C</sub> = 1.75 MeV, not 0.69. Slicing makes the search reliable; the data cannot tell the true law from a lookalike.</p>
+          <p>On noise-free textbook data this returns <strong>the full five-term formula exactly</strong> (RMS 3 × 10<sup>−7</sup> MeV), where the blind search stopped at two terms. On real data it gives the most accurate formula of its size, 2.70 MeV, but built from polynomial lookalikes: the curvature comes back as 0.241 + 67.0/A instead of a<sub>C</sub>/A<sup>1/3</sup> + 4a<sub>A</sub>/A. Right: the shell wiggles in the data are larger than the difference between the two shapes, and fitting the textbook shape to these points gives a<sub>C</sub> = 1.75 MeV, not 0.69. Slicing makes the search reliable; the data cannot tell the true law from a lookalike. Is that the shell wiggles, or would any error do? <a class="ref" href="#s5b">Figure 6</a> tests it.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="s5b">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>A little random noise is enough to break it</h3>
+        <figure class="fig">
+          <img src="nuclear/05b.png" alt="Left: a grid of four coefficient laws (curvature, pairing, slope, offset) against six data sets. With no error all four are recovered. With Gaussian noise of 0.3, 1 or 3.29 MeV, and with the real residuals shuffled, only pairing is recovered; curvature and slope are found but lookalikes are chosen, and the offset is never found. With real data none is recovered. Right: curvature of each isobar against A with 0.3 MeV of noise, log axes; the true law 0.69/A^(1/3) + 90.6/A and the chosen lookalike 0.11 + 94.2/A lie on top of each other, differing by at most 3%." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>I planted the textbook formula again, this time with error added: random noise of 0.3, 1 and 3.29 MeV (3.29 MeV is the size of the real error), and the real leftovers of the textbook fit, shuffled at random among the nuclei. Shuffling keeps the real error's sizes exactly but destroys the shell pattern. A coefficient law counts as recovered if it has the textbook shape, with any constants. I expected the shuffled data to succeed, which would have blamed the shell structure. They failed just like the noise: <strong>the size of the error is enough</strong>.</p>
+          <p><strong>Pairing survives any random error</strong>, even the shuffled real one (a<sub>P</sub> = 11.73 against 12.11 MeV planted); only real data lose it. <strong>The curvature breaks already at 0.3 MeV.</strong> Over the measured nuclei its Coulomb part, 0.69/A<sup>1/3</sup>, changes by only 0.17 MeV, so a constant imitates it (right). The search does find the textbook curvature, and at 0.3 and 1 MeV of noise the data favour it, but the rule that picks one formula from each search prefers the simpler lookalike. The missing Coulomb term then leaks into the slope and the offset. Fitted to the true formula plus noise, the merged formula ends 2.1 MeV from the truth, while the textbook formula refitted on the same data is within 0.16 MeV of it.</p>
         </div>
       </section>
 
@@ -398,11 +410,11 @@
       <h2>Takeaways</h2>
       <ul>
         <li><strong>Blind rediscovery fails, for reasons that can be named.</strong> The real nuclei sit in a narrow valley where many formulas agree, and a blind search has no stepping stones from simple lookalikes to a 33-node law. Slicing the problem one variable at a time supplies the stepping stones and recovers the exact formula on clean data.</li>
-        <li><strong>On real data, structure hides the law.</strong> Shell effects make every isobar coefficient wiggle by 4–7 of its error bars, more than the difference between the true term shapes and their lookalikes.</li>
+        <li><strong>Weak terms do not survive error.</strong> Even random noise of 0.3 MeV, a tenth of the real error, hides the Coulomb part of the curvature; on real data the shell effects, 4–7 error bars in every isobar coefficient, also hide the pairing term.</li>
         <li><strong>The elbow is real, but the textbook formula is not on it.</strong> Read as accuracy per node, the usual way to read a Pareto front, the textbook formula ranks below blind formulas half its size.</li>
         <li><strong>Accuracy inside the data cannot tell a law from a fit.</strong> Four seeds gave four unrelated formulas that agree to about 1 MeV on the data and differ by up to 123 MeV away from it. The textbook formula is the same every time, and every one of its terms means something. That, not its accuracy, is why it is the textbook formula.</li>
         <li><strong>Symbolic regression works best with physics, not instead of it.</strong> Blind, it found lookalikes. Told one physical fact, where the shells close, it found a correction that cuts the textbook's error by 40%.</li>
-        <li><strong>Limitations.</strong> One family of operators and at most 45 nodes; four seeds per search, so the seed-to-seed spread is only roughly known. Multithreaded PySR is seeded but not bit-reproducible, so every front is saved and every figure is drawn from the saved runs. The shell-count search failed its planted-law check, so the 1.97 MeV result may not be the best that input allows. The AME estimates are AME's own smooth extrapolations, not measurements, so they test smoothness more than truth.</li>
+        <li><strong>Limitations.</strong> One family of operators and at most 45 nodes; four seeds per search, so the seed-to-seed spread is only roughly known. Multithreaded PySR is seeded but not bit-reproducible, so every front is saved and every figure is drawn from the saved runs. The shell-count search failed its planted-law check, so the 1.97 MeV result may not be the best that input allows. The AME estimates are AME's own smooth extrapolations, not measurements, so they test smoothness more than truth. The noise test used one random draw per noise level.</li>
       </ul>
       <p><a href="https://github.com/livesay-w/COMP2026/tree/main/agentic/11_nuclear_mass_symbolic_regression">Code, results and full write-up on GitHub</a></p>
     </section>
@@ -484,6 +496,17 @@
         </figure>
         <div class="cap">
           <p>The research fits use the vertex form of each parabola, B = B<sub>max</sub>(A) + c<sub>2</sub>(A)(Z − Z<sub>0</sub>(A))<sup>2</sup> + c<sub>3</sub>(A) P, whose coefficients are better determined than c<sub>0</sub> and c<sub>1</sub>. Each isobar's parabola fits its nuclei to 0.62 MeV RMS, against 3.29 for the textbook formula on the same nuclei, so most of the textbook's error is in how the coefficients vary with A. Every coefficient wiggles at the shell closures by 4–7 of its error bars, which is what lets lookalikes fit as well as the true shapes (<a class="ref" href="#s5">figure 5</a>). Bottom right: along the valley floor the textbook formula underbinds <sup>208</sup>Pb by 9 MeV.</p>
+        </div>
+      </section>
+
+      <section class="xfig" id="x7b">
+        <p class="kicker"><span class="num"></span></p>
+        <h3>Slice and merge with error, research version</h3>
+        <figure class="fig" style="aspect-ratio: 1950 / 1430">
+          <img src="nuclear/18b.png" alt="Four panels. Top left: grid of which coefficient laws are recovered for six data sets, with the scatter of the isobar values around each chosen formula in units of their error bars. Top right: bar chart of each fitted formula's RMS distance from the true formula: slice and merge 5.2, 2.1, 2.1, 2.1 MeV on the fitted nuclei against 0.01 to 0.16 for the refitted textbook formula. Bottom: curvature against A for the shuffled real error, random scatter around the true law, and for real data, smooth wiggles of 4 error bars around a lookalike." loading="lazy">
+        </figure>
+        <div class="cap">
+          <p>The full test behind <a class="ref" href="#s5b">figure 6</a>. A chosen formula has the textbook shape if the textbook terms, with free constants, fit its curve to 1 part in 10<sup>4</sup> and every term is present. The rules were fixed before the runs. Bottom: the same error size, two kinds of error. Shuffled, the curvature values scatter randomly around the true law; in the real data they wiggle smoothly with the shells. The shuffled error is random, but its size alone already hides the Coulomb part of the curvature: against the chosen lookalike, the textbook curvature lowers χ² by 150 at 0.3 MeV of noise, by 18 at 1 MeV and by only 0.7 for the shuffled real error. One noise draw per data set.</p>
         </div>
       </section>
 
